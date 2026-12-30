@@ -1,0 +1,271 @@
+/* The one stylesheet. Colour names are defined in application/theme.py. */
+
+window.slash {
+  background-color: @slash_bg;
+  color: @slash_fg;
+  font-family: "Liberation Mono", "Ubuntu Mono", monospace;
+}
+
+window.slash toolbarview,
+window.slash .top-bar,
+window.slash headerbar,
+window.slash .header {
+  background-color: @slash_bg;
+  background-image: none;
+  color: @slash_fg;
+  box-shadow: none;
+}
+
+window.slash .header {
+  min-height: 46px;
+  padding: 0 8px;
+  border-bottom: 1px solid @slash_line;
+}
+
+.app-mark { margin: 0 4px; }
+
+/* The one-tab title looks like the selected tab. */
+.single-tab {
+  min-height: 30px;
+  padding: 0 14px 0 26px;
+  border-radius: 999px;
+  border: 1px solid @slash_line;
+  background-color: @slash_accent_soft;
+  background-image: radial-gradient(circle at 14px 50%, @slash_accent 3.5px, transparent 4px);
+  font-size: 13px;
+  font-weight: bold;
+}
+
+/* Header buttons and window controls */
+window.slash .header button,
+window.slash dialog headerbar button,
+window.slash .search-bar button {
+  min-width: 30px;
+  min-height: 30px;
+  padding: 0;
+  border: 1px solid transparent;
+  border-radius: 999px;
+  background: none;
+  box-shadow: none;
+  color: @slash_muted;
+  transition: background 160ms ease, color 160ms ease, border-color 160ms ease;
+}
+
+window.slash .header button:hover,
+window.slash .header menubutton button:checked,
+window.slash .search-bar button:hover {
+  background-color: @slash_accent_soft;
+  border-color: @slash_line;
+  color: @slash_fg;
+}
+
+window.slash .header windowcontrols button > image {
+  background: none;
+  box-shadow: none;
+}
+
+window.slash button:focus-visible,
+window.slash entry:focus-within {
+  outline: 2px solid alpha(@slash_accent, 0.6);
+  outline-offset: -1px;
+}
+
+/* Tabs */
+window.slash tabbar .box {
+  background: none;
+  box-shadow: none;
+  border: none;
+  padding: 0;
+  min-height: 34px;
+}
+
+window.slash tabbar tabbox { background: none; min-height: 34px; }
+window.slash tabbar separator { background: none; min-width: 2px; }
+
+window.slash tabbar tab {
+  min-height: 24px;
+  /* room on both sides: the dot sits on the left, the close button right */
+  padding: 3px 8px 3px 26px;
+  border-radius: 999px;
+  border: 1px solid transparent;
+  background: none;
+  box-shadow: none;
+  color: @slash_muted;
+  font-size: 13px;
+  font-weight: normal;
+  transition: background 160ms ease, color 160ms ease, box-shadow 160ms ease;
+}
+
+window.slash tabbar tab:hover {
+  background-color: alpha(@slash_accent_soft, 0.7);
+}
+
+window.slash tabbar tab:selected {
+  background-color: @slash_accent_soft;
+  border-color: @slash_line;
+  color: @slash_fg;
+  font-weight: bold;
+  /* the green dot that marks the active tab */
+  background-image: radial-gradient(circle at 14px 50%, @slash_accent 3.5px, transparent 4px);
+}
+
+window.slash tabbar tab button {
+  min-width: 22px;
+  min-height: 22px;
+  border-radius: 999px;
+}
+
+/* Terminal */
+.terminal-area { background-color: @slash_card; }
+
+window.slash vte-terminal {
+  padding: 14px 18px;
+  background-color: @slash_card;
+}
+
+window.slash scrollbar {
+  background: none;
+  border: none;
+}
+
+window.slash scrollbar slider {
+  min-width: 5px;
+  border-radius: 6px;
+  background-color: alpha(@slash_muted, 0.28);
+}
+
+window.slash scrollbar slider:hover { background-color: alpha(@slash_accent, 0.6); }
+
+window.slash overshoot,
+window.slash undershoot { background: none; box-shadow: none; }
+
+/* Search */
+.search-bar {
+  padding: 6px 10px;
+  background-color: @slash_bg;
+  border-bottom: 1px solid @slash_line;
+}
+
+window.slash .search-bar entry {
+  min-height: 30px;
+  border-radius: 999px;
+  padding: 0 12px;
+  border: 1px solid @slash_line;
+  background-color: @slash_card;
+  color: @slash_fg;
+  box-shadow: none;
+}
+
+.search-bar .status { color: @slash_muted; font-size: 12px; }
+
+/* Menus */
+window.slash popover > contents,
+window.slash popover > arrow {
+  background-color: @slash_card;
+  color: @slash_fg;
+  border: 1px solid @slash_line;
+  box-shadow: none;
+}
+
+window.slash popover > contents { border-radius: 6px; }
+window.slash popover modelbutton { min-height: 30px; border-radius: 6px; }
+window.slash popover modelbutton:hover,
+window.slash popover modelbutton:selected { background-color: @slash_accent_soft; }
+window.slash popover accelerator { color: @slash_muted; font-size: 12px; }
+window.slash popover separator { background-color: @slash_line; }
+
+/* Dialogs */
+window.slash dialog floating-sheet > sheet,
+window.slash dialog bottom-sheet > sheet,
+window.slash dialog sheet {
+  background-color: @slash_card;
+  color: @slash_fg;
+}
+
+window.slash dialog headerbar { background-color: @slash_card; border: none; }
+
+window.slash dialog button { border-radius: 999px; }
+window.slash dialog button.suggested-action { background-color: @slash_accent; color: @slash_on_accent; }
+window.slash dialog button.suggested-action:hover { background-color: @slash_accent_hover; }
+
+window.slash dialog .boxed-list {
+  background-color: @slash_card;
+  border: 1px solid @slash_line;
+  border-radius: 6px;
+  box-shadow: none;
+}
+
+.keycap {
+  padding: 2px 7px;
+  border: 1px solid @slash_line;
+  border-radius: 6px;
+  background-color: @slash_bg;
+  font-size: 12px;
+}
+
+.loading { color: @slash_accent; }
+
+/* Short messages over the terminal */
+.notice {
+  margin-bottom: 18px;
+  padding: 7px 16px;
+  border-radius: 999px;
+  border: 1px solid @slash_line;
+  background-color: @slash_bg;
+  color: @slash_fg;
+  font-size: 13px;
+}
+
+/* Zoom row in the menu */
+.zoom-row { padding: 0 0 0 9px; min-height: 32px; }
+window.slash popover .zoom-row button {
+  min-width: 28px;
+  min-height: 28px;
+  padding: 0;
+  border-radius: 999px;
+  border: 1px solid @slash_line;
+  background: none;
+}
+window.slash popover .zoom-row button:hover { background-color: @slash_accent_soft; }
+
+/* All Tabs */
+.dim { color: @slash_muted; font-size: 12px; }
+.overview-footer { padding: 10px 16px; border-top: 1px solid @slash_line; }
+window.slash dialog entry {
+  border-radius: 999px;
+  border: 1px solid @slash_line;
+  background-color: @slash_bg;
+  color: @slash_fg;
+}
+window.slash dialog button.row-close { min-width: 30px; min-height: 30px; padding: 0; }
+window.slash dialog button.destructive-action { color: #eda294; }
+
+/* Split view */
+window.slash paned > separator { background-color: @slash_line; min-width: 1px; }
+.terminal-area.active-pane { box-shadow: inset 0 2px 0 alpha(@slash_accent, 0.8); }
+.terminal-area.active-pane > scrolledwindow { margin-top: 2px; }
+
+.paste-preview {
+  padding: 10px 12px;
+  border: 1px solid @slash_line;
+  border-radius: 8px;
+  background-color: @slash_bg;
+  font-size: 12px;
+}
+
+window.slash banner > revealer > widget {
+  background-color: @slash_accent_soft;
+  color: @slash_fg;
+  border-bottom: 1px solid @slash_line;
+}
+window.slash banner button {
+  border-radius: 999px;
+  background-color: @slash_accent;
+  color: @slash_on_accent;
+}
+window.slash popover .zoom-row button.zoom-value { border-color: transparent; border-radius: 8px; }
+.palette-row { padding: 8px 12px; }
+.group-title { color: @slash_muted; font-weight: bold; font-size: 12px; }
+
+window.slash .terminal-area.broadcast-pane { box-shadow: inset 0 0 0 1px @slash_accent; }
+.select-text, .select-text text { background-color: @slash_bg; color: @slash_fg; }

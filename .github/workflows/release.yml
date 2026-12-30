@@ -1,0 +1,43 @@
+# Push a tag such as v1.0.0 and this runs the tests, builds the .deb and
+# publishes it on the Releases page.
+
+name: Release
+
+on:
+  push:
+    tags: ["v*"]
+
+permissions:
+  contents: read
+
+jobs:
+  tests:
+    uses: ./.github/workflows/tests.yml
+
+  release:
+    needs: tests
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v5
+      - name: The tag matches the version
+        run: |
+          version="$(sed -n 's/^VERSION = "\(.*\)"$/\1/p' application/identity.py)"
+          test "v$version" = "$GITHUB_REF_NAME"
+      - name: Build the package
+        run: |
+          bash scripts/build-deb.sh
+          cd dist
+          mv slash-terminal_*_all.deb slash-terminal_all.deb   # a name the README can link to
+          sha256sum slash-terminal_all.deb > SHA256SUMS
+      - name: Publish
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          awk -v v="${GITHUB_REF_NAME#v}" '
+            $1 == "##" && $2 == v {on=1; next}
+            on && /^## / {exit}
+            on' CHANGELOG.md > notes.md
+          gh release create "$GITHUB_REF_NAME" dist/slash-terminal_all.deb dist/SHA256SUMS \
+            --title "Slash Terminal ${GITHUB_REF_NAME#v}" --notes-file notes.md

@@ -1,0 +1,82 @@
+# Run every test on every push to main and on every pull request.
+#
+# The release workflow calls this one too, so nothing is released untested.
+
+name: Tests
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+  workflow_call:
+
+permissions:
+  contents: read
+
+jobs:
+  tests:
+    name: ${{ matrix.shell }}
+    runs-on: ubuntu-latest
+    container: ubuntu:26.04
+    timeout-minutes: 40
+    strategy:
+      fail-fast: false
+      matrix:
+        shell: [bash, fish, zsh]
+    steps:
+      - name: Install what the app and the tests need
+        run: |
+          apt-get update
+          apt-get install -y --no-install-recommends \
+            python3 python3-gi gir1.2-gtk-4.0 gir1.2-adw-1 gir1.2-vte-3.91 \
+            fonts-liberation python3-coverage \
+            xvfb xauth openbox dbus-daemon \
+            tmux vim-tiny nano htop sudo ${{ matrix.shell }}
+      - uses: actions/checkout@v5
+      - name: Run the tests, with coverage
+        run: bash tools/test.sh --coverage ${{ matrix.shell }}
+      # The figures go on the run's summary page.
+      - name: Report coverage
+        if: always()
+        run: python3 -m coverage report --format=markdown >> "$GITHUB_STEP_SUMMARY" || true
+
+  # The package is built, installed with apt and removed again, as a user would.
+  package:
+    name: Package
+    runs-on: ubuntu-latest
+    container: ubuntu:26.04
+    steps:
+      - uses: actions/checkout@v5
+      - name: Build the .deb
+        run: bash scripts/build-deb.sh
+      - name: Install it
+        run: |
+          apt-get update
+          apt-get install -y --no-install-recommends ./dist/*.deb
+          slash-terminal --version
+      - name: Check the desktop files
+        run: |
+          apt-get install -y --no-install-recommends desktop-file-utils appstream
+          desktop-file-validate /usr/share/applications/*.SlashTerminal.desktop
+          appstreamcli validate --no-net /usr/share/metainfo/*.SlashTerminal.metainfo.xml
+      - name: Remove it
+        run: |
+          apt-get remove -y slash-terminal
+          test ! -e /usr/share/slash-terminal
+          test ! -e /usr/bin/slash-terminal
+
+  lint:
+    name: Lint and docs
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - name: Check for unused imports and undefined names
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends pyflakes3 shellcheck
+          pyflakes3 main.py application files tests tools
+      - name: Check the shell scripts
+        run: shellcheck -S warning scripts/*.sh tools/*.sh tests/*.sh
+      - name: Check the test list is up to date
+        run: python3 tools/test-report.py --check
