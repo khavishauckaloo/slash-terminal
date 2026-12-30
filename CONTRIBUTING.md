@@ -33,7 +33,8 @@ Close an installed copy first, or `dev.sh` will only open a window in it.
 On every push to `main` and every pull request:
 
 1. Every test in bash, fish and zsh, with a coverage check.
-2. The `.deb` is built, installed with `apt`, checked and removed again.
+2. The `.deb` is built, installed with `apt`, checked and removed again. The
+   source installer is run on a bare system too.
 3. `pyflakes` on the Python files and `shellcheck` on the scripts.
 4. `tools/test-report.py --check`.
 

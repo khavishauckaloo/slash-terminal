@@ -66,6 +66,34 @@ jobs:
           test ! -e /usr/share/slash-terminal
           test ! -e /usr/bin/slash-terminal
 
+  # A bare system and an ordinary user: the installer has to fetch the libraries.
+  source:
+    name: From source
+    runs-on: ubuntu-latest
+    container: ubuntu:26.04
+    steps:
+      - uses: actions/checkout@v5
+      - name: Add a user who can use sudo
+        run: |
+          apt-get update
+          apt-get install -y --no-install-recommends sudo
+          useradd --create-home tester
+          echo "tester ALL=(ALL) NOPASSWD: ALL" > /etc/sudoers.d/tester
+          cp -r . /home/tester/slash-terminal
+          chown -R tester /home/tester/slash-terminal
+      - name: Install, start and uninstall
+        run: |
+          su - tester -c '
+            set -e
+            cd slash-terminal
+            if bash scripts/install.sh < /dev/null; then exit 1; fi   # no answer means no
+            test ! -e ~/.local/bin/slash-terminal
+            bash scripts/install.sh --yes
+            ~/.local/bin/slash-terminal --version
+            bash scripts/uninstall.sh
+            test ! -e ~/.local/bin/slash-terminal
+            test ! -e ~/.local/share/slash-terminal'
+
   lint:
     name: Lint and docs
     runs-on: ubuntu-latest

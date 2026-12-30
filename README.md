@@ -90,9 +90,10 @@ cd slash-terminal
 bash scripts/install.sh
 ```
 
-This installs for your user only and needs no password. If something is
-missing, it stops and prints the `apt` command to run first. Use one method or
-the other, not both.
+This installs for your user only. If a library is missing, it asks before
+installing it with `apt`, which is the only step that needs your password. Add
+`--yes` to skip the question. On systems without `apt`, it tells you what to
+install. Use one method or the other, not both.
 
 ## Getting started
 
