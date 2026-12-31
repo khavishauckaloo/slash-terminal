@@ -9,14 +9,14 @@ window.slash {
 window.slash toolbarview,
 window.slash .top-bar,
 window.slash headerbar,
-window.slash .header {
+window.slash .slash-header {
   background-color: @slash_bg;
   background-image: none;
   color: @slash_fg;
   box-shadow: none;
 }
 
-window.slash .header {
+window.slash .slash-header {
   min-height: 46px;
   padding: 0 8px;
   border-bottom: 1px solid @slash_line;
@@ -37,7 +37,7 @@ window.slash .header {
 }
 
 /* Header buttons and window controls */
-window.slash .header button,
+window.slash .slash-header button,
 window.slash dialog headerbar button,
 window.slash .search-bar button {
   min-width: 30px;
@@ -51,15 +51,15 @@ window.slash .search-bar button {
   transition: background 160ms ease, color 160ms ease, border-color 160ms ease;
 }
 
-window.slash .header button:hover,
-window.slash .header menubutton button:checked,
+window.slash .slash-header button:hover,
+window.slash .slash-header menubutton button:checked,
 window.slash .search-bar button:hover {
   background-color: @slash_accent_soft;
   border-color: @slash_line;
   color: @slash_fg;
 }
 
-window.slash .header windowcontrols button > image {
+window.slash .slash-header windowcontrols button > image {
   background: none;
   box-shadow: none;
 }
@@ -237,7 +237,8 @@ window.slash dialog entry {
   background-color: @slash_bg;
   color: @slash_fg;
 }
-window.slash dialog button.row-close { min-width: 30px; min-height: 30px; padding: 0; }
+window.slash dialog button.row-close { min-width: 30px; min-height: 30px; padding: 0; background: none; box-shadow: none; color: @slash_muted; }
+window.slash dialog button.row-close:hover { background-color: @slash_accent_soft; color: @slash_fg; }
 window.slash dialog button.destructive-action { color: #eda294; }
 
 /* Split view */

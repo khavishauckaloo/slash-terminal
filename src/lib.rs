@@ -19,6 +19,8 @@ pub mod pickers;
 pub mod process;
 pub mod releases;
 pub mod search;
+pub mod shell_dialog;
+pub mod shells;
 pub mod shortcuts;
 pub mod split;
 pub mod store;

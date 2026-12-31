@@ -14,7 +14,7 @@ use crate::options::Environment;
 use crate::split::Split;
 use crate::system::{self, Effect};
 use crate::timer::Timer;
-use crate::{app, dirs, integration, menu, paths, process, theme, vte_extra};
+use crate::{app, dirs, integration, menu, paths, process, shells, theme, vte_extra};
 
 // PCRE2 compile flags.
 const CASELESS: u32 = 0x0000_0008;
@@ -166,6 +166,20 @@ impl Session {
         folder: Option<&Path>,
         command: Option<Vec<OsString>>,
     ) -> Self {
+        Self::start(environment, folder, command, None)
+    }
+
+    /// A terminal running a particular shell, whatever new tabs use.
+    pub fn with_shell(environment: &Environment, folder: Option<&Path>, shell: PathBuf) -> Self {
+        Self::start(environment, folder, None, Some(shell))
+    }
+
+    fn start(
+        environment: &Environment,
+        folder: Option<&Path>,
+        command: Option<Vec<OsString>>,
+        shell: Option<PathBuf>,
+    ) -> Self {
         thread_local!(static NUMBERS: Cell<u32> = const { Cell::new(1) });
         vte_extra::install_marks();
         let session: Self = glib::Object::builder()
@@ -226,7 +240,7 @@ impl Session {
 
         session.connect_terminal();
         session.connect_input();
-        session.spawn(environment, command);
+        session.spawn(environment, command, shell);
         session
     }
 
@@ -763,11 +777,16 @@ impl Session {
 
     // The life of the shell
 
-    fn spawn(&self, environment: &Environment, command: Option<Vec<OsString>>) {
+    fn spawn(
+        &self,
+        environment: &Environment,
+        command: Option<Vec<OsString>>,
+        shell: Option<PathBuf>,
+    ) {
         let imp = self.imp();
         let mut environment = environment.clone();
         environment.retain(|name, _| !STALE.iter().any(|stale| name == stale));
-        let shell = system::shell().unwrap_or_else(|| process::user_shell(&environment));
+        let shell = shell.unwrap_or_else(|| shells::for_new_tabs(&environment));
         environment.insert("SHELL".into(), shell.clone().into());
         environment.insert("COLORTERM".into(), "truecolor".into());
         environment.insert("TERM".into(), "xterm-256color".into());

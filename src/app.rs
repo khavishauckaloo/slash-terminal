@@ -18,7 +18,7 @@ use crate::system::{self, Effect};
 use crate::terminal::Session;
 use crate::timer::Timer;
 use crate::window::Window;
-use crate::{dirs, identity, shortcuts, theme, update};
+use crate::{dirs, identity, shells, shortcuts, theme, update, userdata};
 
 type Fingerprint = Option<(u64, i64, u64)>;
 
@@ -43,6 +43,7 @@ mod imp {
         pub program: OnceCell<PathBuf>,
         pub version_seen: Cell<Fingerprint>,
         pub updated: Cell<bool>,
+        pub shells: RefCell<Option<shells::State>>,
     }
 
     #[glib::object_subclass]
@@ -136,6 +137,8 @@ impl Application {
         };
         every(3, Self::check_for_update);
         every(2, Self::check_passwords);
+        self.check_shells();
+        every(2, Self::check_shells);
         let app = self.downgrade();
         glib::timeout_add_local_once(Duration::from_secs(20), move || {
             if let Some(window) = app.upgrade().and_then(|app| app.front_window()) {
@@ -356,6 +359,47 @@ impl Application {
                     }
                 }
             }
+        }
+    }
+
+    // Shells
+
+    /// Keep up with shells being installed, removed or made the login shell.
+    pub fn check_shells(&self) {
+        let now = shells::State::now(&self.environment());
+        let before = self.imp().shells.replace(Some(now.clone()));
+        let mut said = None;
+        if let Some(saved) = userdata::load().shell.map(PathBuf::from) {
+            if shells::chosen().is_none() {
+                shells::choose(None);
+                said = Some(format!(
+                    "{} was removed. New tabs use {}",
+                    shells::name_of(&saved),
+                    shells::name_of(&now.login)
+                ));
+            } else if shells::same(&saved, &now.login) {
+                shells::choose(None);
+            }
+        }
+        let Some(before) = before else {
+            return;
+        };
+        if said.is_none() && before.login != now.login {
+            said = Some(format!(
+                "Your login shell is now {}",
+                shells::name_of(&now.login)
+            ));
+        }
+        if before == now && said.is_none() {
+            return;
+        }
+        for window in self.slash_windows() {
+            if let Some(dialog) = window.shell_dialog() {
+                dialog.refresh();
+            }
+        }
+        if let (Some(text), Some(window)) = (said, self.front_window()) {
+            window.notice(&text);
         }
     }
 

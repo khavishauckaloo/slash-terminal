@@ -15,6 +15,8 @@ pub struct UserData {
     pub commands: Vec<String>,
     pub groups: Vec<(String, Vec<SavedTab>)>,
     pub update_check: bool,
+    /// The shell for new tabs. None follows the login shell.
+    pub shell: Option<String>,
     /// Seconds since 1970.
     pub last_check: f64,
 }
@@ -25,6 +27,7 @@ impl Default for UserData {
             commands: Vec::new(),
             groups: Vec::new(),
             update_check: true,
+            shell: None,
             last_check: 0.0,
         }
     }
@@ -59,6 +62,7 @@ impl UserData {
                 })
                 .collect(),
             update_check: data.get("update_check") != Some(&Value::Bool(false)),
+            shell: data.get("shell").and_then(Value::as_str).map(String::from),
             last_check: data
                 .get("last_check")
                 .and_then(Value::as_f64)
@@ -76,6 +80,7 @@ impl UserData {
             "commands": self.commands,
             "groups": groups,
             "update_check": self.update_check,
+            "shell": self.shell,
             "last_check": self.last_check,
         });
         dirs::write_private(path, &data.to_string()).is_ok()

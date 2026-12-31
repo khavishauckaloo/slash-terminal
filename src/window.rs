@@ -51,6 +51,7 @@ mod imp {
         pub palette: RefCell<Option<Rc<Palette>>>,
         pub overview: RefCell<Option<Rc<Overview>>>,
         pub find_all: RefCell<Option<Rc<FindAll>>>,
+        pub shell_dialog: RefCell<Option<Rc<crate::shell_dialog::ShellDialog>>>,
     }
 
     #[glib::object_subclass]
@@ -186,6 +187,11 @@ impl Window {
         self.imp().find_all.borrow().clone()
     }
 
+    /// The shell dialog last opened.
+    pub fn shell_dialog(&self) -> Option<Rc<crate::shell_dialog::ShellDialog>> {
+        self.imp().shell_dialog.borrow().clone()
+    }
+
     /// "120%", as the menu shows it.
     pub fn zoom_text(&self) -> String {
         self.imp().zoom_label.text().into()
@@ -286,7 +292,7 @@ impl Window {
         ));
 
         let row = gtk::Box::builder().spacing(4).build();
-        row.add_css_class("header");
+        row.add_css_class("slash-header");
         row.append(&mark);
         row.append(single);
         row.append(&imp.tabs.bar);

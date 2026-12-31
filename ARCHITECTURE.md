@@ -25,6 +25,7 @@ flowchart TD
 | `src/tabs.rs`, `split.rs` | The tab bar, and the tree of panes in each tab |
 | `src/terminal.rs`, `vte_extra.rs` | One terminal: shell, PTY, search, links, command tracking |
 | `src/integration.rs`, `shell/` | Starts the shell so that it reports its commands |
+| `src/shells.rs`, `shell_dialog.rs` | The shells on this computer and which one new tabs use |
 | `src/process.rs` | What runs in a terminal, read from `/proc` |
 | `src/menu.rs`, `commands.rs`, `shortcuts.rs`, `palette.rs` | Menus, the list of actions, keys and the palette |
 | `src/search.rs`, `pickers.rs`, `overview.rs` | Find, find in all tabs, keyboard selection, all tabs |

@@ -33,6 +33,7 @@ pub fn main_menu() -> (gio::Menu, gio::Menu) {
     let main = menu(&[&[
         ("New Window", "app.new-window"),
         ("Command Palette", "win.palette"),
+        ("Shell", "win.shell"),
     ]]);
     let view = gio::Menu::new();
     let zoom = gio::MenuItem::new(None, None);

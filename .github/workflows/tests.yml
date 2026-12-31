@@ -85,7 +85,7 @@ jobs:
       - name: Start it
         run: |
           apt-get install -y --no-install-recommends xvfb xauth dbus-daemon
-          GSK_RENDERER=cairo GTK_A11Y=none xvfb-run -a dbus-run-session \
+          GSK_RENDERER=cairo GTK_A11Y=none xvfb-run -a -s "-noreset" dbus-run-session \
             bash tests/launch_test.sh /usr/bin/slash-terminal
       - name: Check the desktop files
         run: |

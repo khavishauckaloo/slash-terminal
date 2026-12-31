@@ -34,6 +34,11 @@ pub enum Effect {
 pub struct StandIn {
     pub effects: Vec<Effect>,
     pub shell: Option<PathBuf>,
+    /// In place of /etc/shells and the folders on PATH.
+    pub shell_list: Option<PathBuf>,
+    pub path_folders: Option<Vec<PathBuf>>,
+    /// The program run in place of chsh.
+    pub change_shell: Option<PathBuf>,
     pub default_terminal: Option<Option<String>>,
     pub refuse_default: bool,
     pub release: Option<Option<String>>,
@@ -116,6 +121,21 @@ pub fn perform(effect: Effect, window: Option<&gtk::Window>) -> bool {
 
 pub fn shell() -> Option<PathBuf> {
     pretend(|s| s.shell.clone())
+}
+
+pub fn shell_list() -> PathBuf {
+    pretend(|s| s.shell_list.clone()).unwrap_or_else(|| crate::shells::LIST.into())
+}
+
+pub fn path_folders() -> Vec<PathBuf> {
+    pretend(|s| s.path_folders.clone()).unwrap_or_else(|| {
+        let path = std::env::var_os("PATH").unwrap_or_default();
+        std::env::split_paths(&path).collect()
+    })
+}
+
+pub fn change_shell() -> Option<PathBuf> {
+    pretend(|s| s.change_shell.clone()).or_else(|| dirs::which("chsh"))
 }
 
 pub fn is_installed(program: &str) -> bool {

@@ -14,7 +14,7 @@ use slash_terminal::terminal::{count_matches, short_folder};
 use slash_terminal::uninstall::{self, Kind, Outcome};
 use slash_terminal::userdata::{self, UserData};
 use slash_terminal::{containers, defaultterm, dirs, identity, integration, paths, process};
-use slash_terminal::{releases, search, update, window};
+use slash_terminal::{releases, search, shells, update, window};
 
 /// A folder that is deleted at the end of the test.
 struct Folder(PathBuf);
@@ -612,4 +612,59 @@ fn how_removing_the_package_can_end() {
     }
     let missing = outcome(Kind::Package, &["/no/such"]);
     assert!(matches!(missing, Outcome::Failed(_)));
+}
+
+/// Which shells are listed, each once, with the ones the app works fully with first.
+#[test]
+fn shells_are_found_once_each() {
+    let folder = Folder::new();
+    let bin = folder.0.join("bin");
+    let usr = folder.0.join("usr");
+    std::fs::create_dir(&bin).unwrap();
+    std::fs::create_dir(&usr).unwrap();
+    for name in ["bash", "rbash", "dash", "tmux", "nu"] {
+        folder.write(&format!("bin/{name}"), "#!/bin/sh\n");
+        run_it(&bin.join(name));
+    }
+    std::os::unix::fs::symlink(bin.join("dash"), bin.join("sh")).unwrap();
+    folder.write("usr/bash", "#!/bin/sh\n");
+    run_it(&usr.join("bash"));
+    let at = |name: &str| bin.join(name).display().to_string();
+    let list = format!(
+        "# /etc/shells\n\n{}\n{}\n{}\n{}\n{}\n{}\n/no/such/fish\n",
+        at("sh"),
+        at("bash"),
+        usr.join("bash").display(),
+        at("rbash"),
+        at("dash"),
+        at("tmux"),
+    );
+    let found = shells::find(&list, std::slice::from_ref(&bin));
+    let names: Vec<_> = found.iter().map(|shell| shell.name.as_str()).collect();
+    assert_eq!(names, ["bash", "dash", "nu"]);
+    assert!(found[0].listed && found[1].listed);
+    assert!(!found[2].listed, "only on PATH");
+    assert!(shells::full_support("zsh") && !shells::full_support("nu"));
+    assert!(shells::same(&found[0].path, &found[0].path));
+    assert!(!shells::same(&found[0].path, &found[1].path));
+    assert!(shells::find("", &[]).is_empty());
+}
+
+fn run_it(file: &Path) {
+    fs::set_permissions(file, fs::Permissions::from_mode(0o755)).unwrap();
+}
+
+/// The chosen shell is remembered, and ignored once it has gone.
+#[test]
+fn the_chosen_shell_is_remembered() {
+    let (_guard, folder) = home();
+    assert_eq!(userdata::load().shell, None);
+    let fish = folder.write("fish", "#!/bin/sh\n");
+    run_it(&fish);
+    shells::choose(Some(&fish));
+    assert_eq!(shells::chosen(), Some(fish.clone()));
+    fs::remove_file(&fish).unwrap();
+    assert_eq!(shells::chosen(), None);
+    shells::choose(None);
+    assert_eq!(userdata::load().shell, None);
 }

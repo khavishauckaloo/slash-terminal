@@ -1,5 +1,18 @@
 # Changelog
 
+## 1.1.0
+
+### Added
+
+- **Shell** in the menu: see the shells on this computer, open one in a new
+  tab, use one for new tabs, or make it your login shell. The list updates as
+  shells are installed and removed.
+
+### Fixed
+
+- The rows in the list dialogs no longer pick up the style of the header bar.
+- The command history no longer shows bash commands inside other shells.
+
 ## 1.0.0
 
 Initial release.

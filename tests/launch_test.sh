@@ -44,6 +44,7 @@ for n in $(seq 30); do
     "$app" -- touch "$work/again-$n" >>"$work/log" 2>&1 &
     wait_for "$work/again-$n" && opened=$((opened + 1))
 done
+[ "$opened" = 30 ] || echo "Only $opened of 30 opened"
 result "opens while an older copy is closing" $((30 - opened))
 
 # The first launch starts the app; "sleep" keeps a window open so that the

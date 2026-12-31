@@ -201,6 +201,18 @@ impl Window {
         session
     }
 
+    /// Open a tab running a particular shell.
+    pub fn open_shell_tab(&self, shell: PathBuf) -> Session {
+        let folder = self.current().map(|current| current.folder());
+        let session = Session::with_shell(&self.environment(), folder.as_deref(), shell);
+        session.vte().set_font_scale(self.tabs().font_scale.get());
+        let page = self.tab_view().append(&Split::new(&session, ""));
+        page.set_title("~");
+        self.tab_view().set_selected_page(&page);
+        session.vte().grab_focus();
+        session
+    }
+
     /// Split the current terminal. None if the tab is full.
     pub fn split_tab(
         &self,

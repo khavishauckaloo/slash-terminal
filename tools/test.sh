@@ -59,7 +59,7 @@ echo "== Unit tests"
 cargo test --locked --test options --test parts --test project || failed=1
 
 echo "== Starting the app"
-SHELL=/bin/bash xvfb-run -a dbus-run-session \
+SHELL=/bin/bash xvfb-run -a -s "-noreset" dbus-run-session \
     bash tests/launch_test.sh "$target/debug/slash-terminal" || failed=1
 
 for name in "${shells[@]}"; do

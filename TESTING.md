@@ -31,11 +31,11 @@ and fails if a shell covers less than 90% of the lines.
 | Area | What it covers | Checks |
 |---|---|---:|
 | **Options, menus and keys** | Command line options, the paste warning, and that no menu entry or shortcut exists twice | 20 |
-| **Files, saved data and system tools** | Paths, history, layouts, releases, containers, the default terminal, uninstalling | 37 |
+| **Files, saved data and system tools** | Paths, history, layouts, releases, containers, the default terminal, uninstalling | 39 |
 | **Documentation** | Links, pictures, the version, the shortcut list and this list | 7 |
 | **Starting it** | The real program, run the way other programs run it | 17 |
-| **The window** | Real windows with a real shell, once each in bash, fish and zsh | 263 |
-| | **Total** | **344** |
+| **The window** | Real windows with a real shell, once each in bash, fish and zsh | 294 |
+| | **Total** | **377** |
 
 Some window checks run several times with different values, so a test run
 counts more than this list.
@@ -109,6 +109,8 @@ counts more than this list.
 - A user install is removed
 - A user install that cannot be removed
 - How removing the package can end
+- Shells are found once each
+- The chosen shell is remembered
 
 #### Documentation
 
@@ -273,6 +275,37 @@ counts more than this list.
 - Rapid open and close leaves no stray shells
 - A program that cannot start says so
 - Its tab closes like any other
+- The dialog lists the shells
+- The shell in use is picked
+- Nothing to save yet
+- Only one shell dialog at a time
+- A new shell appears at once
+- A shell outside the list cannot be a login shell
+- A removed shell leaves the list
+- A basic shell says what it lacks
+- Saving asks first and explains
+- Cancelling keeps the old shell
+- Cancel closes the dialog
+- Opens the picked shell in a new tab
+- Opening it once saves nothing
+- No history borrowed from another shell
+- The choice is saved
+- The dialog closed
+- New tabs run the chosen shell
+- Open tabs keep their shell
+- The palette shows none of bash's history there
+- The choice is kept for next time
+- Reset asks first
+- Reset follows the login shell again
+- Nothing to reset twice
+- A missing shell is never started
+- Says so when the chosen shell is removed
+- Explains the steps for a login shell
+- Chsh is run in a tab
+- The answer stays on screen
+- Enter closes that tab
+- Notices a new login shell, and follows it
+- The login shell cannot be made it again
 - Every action was tried in some order
 - Still works after 700 random steps
 - None of them left the app

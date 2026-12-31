@@ -11,13 +11,14 @@ use vte::prelude::*;
 use crate::overview::Overview;
 use crate::palette::{Entry, Palette, Run};
 use crate::pickers::{self, FindAll};
+use crate::shell_dialog::ShellDialog;
 use crate::system::{self, Effect};
 use crate::tabs::split_of;
 use crate::terminal::is_full_screen;
 use crate::theme::label;
 use crate::uninstall::{Kind, Outcome};
 use crate::window::{TextQuestion, Window};
-use crate::{defaultterm, identity, paste, releases, shortcuts, userdata};
+use crate::{defaultterm, identity, paste, releases, shells, shortcuts, userdata};
 
 type Action = (&'static str, fn(&Window));
 
@@ -132,6 +133,7 @@ const ACTIONS: &[Action] = &[
             shortcuts::dialog().present(Some(w));
         }
     }),
+    ("shell", Window::show_shells),
     ("about", Window::show_about),
     ("uninstall", Window::ask_to_uninstall),
 ];
@@ -667,7 +669,13 @@ impl Window {
         let shell = session.shell_name();
         let file = userdata::history_file(&shell, &crate::dirs::home(), &crate::dirs::data());
         let mut seen = std::collections::HashSet::new();
-        open.chain(userdata::shell_history(&shell, &file, 2000))
+        // Other shells keep their history elsewhere. Never show bash's for them.
+        let kept = if shells::full_support(&shell) {
+            userdata::shell_history(&shell, &file, 2000)
+        } else {
+            Vec::new()
+        };
+        open.chain(kept)
             .filter(|text| !text.is_empty() && seen.insert(text.clone()))
             .take(500)
             .map(|text| {
@@ -679,6 +687,14 @@ impl Window {
                 )
             })
             .collect()
+    }
+
+    fn show_shells(&self) {
+        if self.has_dialog() {
+            return;
+        }
+        let dialog = ShellDialog::show(self);
+        self.imp().shell_dialog.replace(Some(dialog));
     }
 
     fn show_history(&self) {

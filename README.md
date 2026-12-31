@@ -188,6 +188,24 @@ see it. If you installed from source, it is under **Scripts** in the same menu.
   <img src="docs/screenshots/menu.png" alt="The right-click menu">
 </p>
 
+### Shell
+
+New tabs run your login shell. **Shell** in the menu lists the shells on this
+computer, so you can open one in a new tab or use another one:
+
+- **Save** uses it for new tabs and panes. Open tabs keep their shell.
+- **Also make it my login shell** changes it for your account too. A tab opens
+  and asks for your password, and other terminals use it after you log out and
+  back in.
+- **Reset** goes back to following your login shell.
+
+The list updates as shells are installed and removed. If the one you chose is
+removed, new tabs use your login shell again.
+
+<p align="center">
+  <img src="docs/screenshots/shell.png" alt="Choosing a shell">
+</p>
+
 ### Containers
 
 Distrobox and Podman containers you already have are listed in the palette.
@@ -328,7 +346,7 @@ back.
 |---|---|
 | `Ctrl+Alt+T` opens another terminal | Run `xdg-terminal-exec --print-id` to see which one is chosen, then use **Set as Default Terminal** |
 | **Open in Slash Terminal** is missing in Files | Run `nautilus -q`, then open Files again. From source, look under **Scripts** |
-| No exit codes, history jumps or tab dots | They need bash, fish or zsh. Other shells work without them |
+| No exit codes, history jumps or tab dots | They need bash, fish or zsh. Check which shell is in use under **Shell** in the menu |
 | Typing does nothing | Read-only may be on: `Ctrl+Shift+L` |
 | The screen shows garbled characters | **Reset**: `Ctrl+Shift+S` |
 
@@ -337,7 +355,7 @@ back.
 | What | Where |
 |---|---|
 | Open tabs, folders, titles and window sizes | `~/.local/state/slash-terminal/session.json` |
-| Saved commands, tab groups, update setting | `~/.config/slash-terminal/saved.json` |
+| Saved commands, tab groups, chosen shell, update setting | `~/.config/slash-terminal/saved.json` |
 
 Both can only be read by you. What you type and what programs print are never
 saved, except when you save a command or export the output yourself.

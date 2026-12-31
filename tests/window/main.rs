@@ -7,6 +7,7 @@ mod help;
 mod outside;
 mod panes;
 mod shell;
+mod shells;
 mod stress;
 mod tabs;
 mod text;
@@ -143,6 +144,9 @@ fn main() -> ExitCode {
     }
     if wanted("commands") {
         commands::run(&stage);
+    }
+    if wanted("shells") {
+        shells::run(&stage);
     }
     if wanted("outside") {
         outside::run(&stage);

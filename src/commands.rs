@@ -121,6 +121,7 @@ pub const GROUPS: &[(&str, &[Command])] = &[
             run("Close Window", "win.close-window", "Ctrl+Shift+X"),
             run("Open Folder in Files", "win.open-folder", "Ctrl+Shift+G"),
             run("Command Palette", "win.palette", "Ctrl+Shift+P"),
+            run("Choose Shell", "win.shell", ""),
             run("Set as Default Terminal", "win.default-terminal", ""),
             run("Check for Updates", "win.check-updates", ""),
             run("Daily Update Check On or Off", "win.auto-update-check", ""),
