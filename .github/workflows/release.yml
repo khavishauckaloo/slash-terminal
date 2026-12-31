@@ -1,5 +1,5 @@
 # Push a tag such as v1.0.0 and this runs the tests and publishes the tested
-# .deb on the Releases page.
+# .deb files on the Releases page.
 
 name: Release
 
@@ -27,13 +27,16 @@ jobs:
           test "v$version" = "$GITHUB_REF_NAME"
       - uses: actions/download-artifact@v5
         with:
-          name: package
+          pattern: package-*
+          merge-multiple: true
           path: dist
-      - name: Give it a name the README can link to
+      - name: Give them names the README can link to
         run: |
           cd dist
-          mv slash-terminal_*_amd64.deb slash-terminal_amd64.deb
-          sha256sum slash-terminal_amd64.deb > SHA256SUMS
+          for arch in amd64 arm64; do
+            mv slash-terminal_*_"$arch".deb "slash-terminal_$arch.deb"
+          done
+          sha256sum slash-terminal_amd64.deb slash-terminal_arm64.deb > SHA256SUMS
       - name: Publish
         env:
           GH_TOKEN: ${{ github.token }}
@@ -42,5 +45,6 @@ jobs:
             $1 == "##" && $2 == v {on=1; next}
             on && /^## / {exit}
             on' CHANGELOG.md > notes.md
-          gh release create "$GITHUB_REF_NAME" dist/slash-terminal_amd64.deb dist/SHA256SUMS \
+          gh release create "$GITHUB_REF_NAME" dist/slash-terminal_amd64.deb \
+            dist/slash-terminal_arm64.deb dist/SHA256SUMS \
             --title "Slash Terminal ${GITHUB_REF_NAME#v}" --notes-file notes.md

@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.2.0
+
+### Added
+
+- A package for 64-bit ARM computers, next to the one for Intel and AMD.
+
 ## 1.1.0
 
 ### Added

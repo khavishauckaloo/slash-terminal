@@ -23,14 +23,15 @@ env:
 
 jobs:
   tests:
-    name: ${{ matrix.shell }}
-    runs-on: ubuntu-latest
+    name: ${{ matrix.shell }} (${{ matrix.arch }})
+    runs-on: ${{ matrix.arch == 'arm64' && 'ubuntu-24.04-arm' || 'ubuntu-latest' }}
     container: ubuntu:26.04
     timeout-minutes: 60
     strategy:
       fail-fast: false
       matrix:
         shell: [bash, fish, zsh]
+        arch: [amd64, arm64]
     steps:
       - name: Install what the app and the tests need
         run: |
@@ -49,8 +50,12 @@ jobs:
           { echo '```'; cat coverage/report.txt; echo '```'; } >> "$GITHUB_STEP_SUMMARY" || true
 
   build:
-    name: Build the .deb
-    runs-on: ubuntu-latest
+    name: Build the .deb (${{ matrix.arch }})
+    strategy:
+      fail-fast: false
+      matrix:
+        arch: [amd64, arm64]
+    runs-on: ${{ matrix.arch == 'arm64' && 'ubuntu-24.04-arm' || 'ubuntu-latest' }}
     container: ubuntu:26.04
     steps:
       - name: Install the build tools
@@ -61,21 +66,25 @@ jobs:
       - run: bash scripts/build-deb.sh
       - uses: actions/upload-artifact@v4
         with:
-          name: package
+          name: package-${{ matrix.arch }}
           path: dist/*.deb
           if-no-files-found: error
 
   # A bare system: installed with apt, started and removed, as a user would.
   package:
-    name: Package
+    name: Package (${{ matrix.arch }})
+    strategy:
+      fail-fast: false
+      matrix:
+        arch: [amd64, arm64]
     needs: build
-    runs-on: ubuntu-latest
+    runs-on: ${{ matrix.arch == 'arm64' && 'ubuntu-24.04-arm' || 'ubuntu-latest' }}
     container: ubuntu:26.04
     steps:
       - uses: actions/checkout@v5
       - uses: actions/download-artifact@v5
         with:
-          name: package
+          name: package-${{ matrix.arch }}
           path: dist
       - name: Install it
         run: |
@@ -100,8 +109,12 @@ jobs:
 
   # A bare system and an ordinary user: the installer has to fetch the tools.
   source:
-    name: From source
-    runs-on: ubuntu-latest
+    name: From source (${{ matrix.arch }})
+    strategy:
+      fail-fast: false
+      matrix:
+        arch: [amd64, arm64]
+    runs-on: ${{ matrix.arch == 'arm64' && 'ubuntu-24.04-arm' || 'ubuntu-latest' }}
     container: ubuntu:26.04
     steps:
       - uses: actions/checkout@v5

@@ -72,15 +72,20 @@ macOS version.
 
 ### Package (Ubuntu)
 
-Download [slash-terminal_amd64.deb](https://github.com/khavishauckaloo/slash-terminal/releases/latest/download/slash-terminal_amd64.deb),
-then, in the folder it is in:
+Download the package for your computer:
+
+| Computer | Package |
+|---|---|
+| 64-bit Intel or AMD | [slash-terminal_amd64.deb](https://github.com/khavishauckaloo/slash-terminal/releases/latest/download/slash-terminal_amd64.deb) |
+| 64-bit ARM | [slash-terminal_arm64.deb](https://github.com/khavishauckaloo/slash-terminal/releases/latest/download/slash-terminal_arm64.deb) |
+
+Then, in the folder it is in:
 
 ```bash
-sudo apt install ./slash-terminal_amd64.deb
+sudo apt install ./slash-terminal_$(dpkg --print-architecture).deb
 ```
 
-Open **Slash Terminal** from the app grid, or run `slash-terminal`. The package
-is for 64-bit Intel and AMD computers. On ARM, install from source.
+Open **Slash Terminal** from the app grid, or run `slash-terminal`.
 
 ### From source
 

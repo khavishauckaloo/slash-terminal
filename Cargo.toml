@@ -1,6 +1,6 @@
 [package]
 name = "slash-terminal"
-version = "1.1.0"
+version = "1.2.0"
 description = "A native Linux terminal with one fixed, quiet look"
 authors = ["Khavish Auckaloo <a.khavish.personal@gmail.com>"]
 license = "Apache-2.0"
