@@ -1,6 +1,7 @@
 # Run every test on every push to main and on every pull request.
 #
-# The release workflow calls this one too, so nothing is released untested.
+# The release workflow calls this one too, and publishes the package built
+# here, so nothing is released untested.
 
 name: Tests
 
@@ -14,12 +15,18 @@ on:
 permissions:
   contents: read
 
+env:
+  CARGO_TERM_COLOR: always
+  BUILD: >-
+    cargo build-essential pkg-config ca-certificates libgtk-4-dev
+    libadwaita-1-dev libvte-2.91-gtk4-dev
+
 jobs:
   tests:
     name: ${{ matrix.shell }}
     runs-on: ubuntu-latest
     container: ubuntu:26.04
-    timeout-minutes: 40
+    timeout-minutes: 60
     strategy:
       fail-fast: false
       matrix:
@@ -28,9 +35,8 @@ jobs:
       - name: Install what the app and the tests need
         run: |
           apt-get update
-          apt-get install -y --no-install-recommends \
-            python3 python3-gi gir1.2-gtk-4.0 gir1.2-adw-1 gir1.2-vte-3.91 \
-            fonts-liberation python3-coverage \
+          apt-get install -y --no-install-recommends $BUILD \
+            llvm fonts-liberation \
             xvfb xauth openbox dbus-daemon \
             tmux vim-tiny nano htop sudo ${{ matrix.shell }}
       - uses: actions/checkout@v5
@@ -39,22 +45,48 @@ jobs:
       # The figures go on the run's summary page.
       - name: Report coverage
         if: always()
-        run: python3 -m coverage report --format=markdown >> "$GITHUB_STEP_SUMMARY" || true
+        run: |
+          { echo '```'; cat coverage/report.txt; echo '```'; } >> "$GITHUB_STEP_SUMMARY" || true
 
-  # The package is built, installed with apt and removed again, as a user would.
+  build:
+    name: Build the .deb
+    runs-on: ubuntu-latest
+    container: ubuntu:26.04
+    steps:
+      - name: Install the build tools
+        run: |
+          apt-get update
+          apt-get install -y --no-install-recommends $BUILD dpkg-dev
+      - uses: actions/checkout@v5
+      - run: bash scripts/build-deb.sh
+      - uses: actions/upload-artifact@v4
+        with:
+          name: package
+          path: dist/*.deb
+          if-no-files-found: error
+
+  # A bare system: installed with apt, started and removed, as a user would.
   package:
     name: Package
+    needs: build
     runs-on: ubuntu-latest
     container: ubuntu:26.04
     steps:
       - uses: actions/checkout@v5
-      - name: Build the .deb
-        run: bash scripts/build-deb.sh
+      - uses: actions/download-artifact@v5
+        with:
+          name: package
+          path: dist
       - name: Install it
         run: |
           apt-get update
           apt-get install -y --no-install-recommends ./dist/*.deb
           slash-terminal --version
+      - name: Start it
+        run: |
+          apt-get install -y --no-install-recommends xvfb xauth dbus-daemon
+          GSK_RENDERER=cairo GTK_A11Y=none xvfb-run -a dbus-run-session \
+            bash tests/launch_test.sh /usr/bin/slash-terminal
       - name: Check the desktop files
         run: |
           apt-get install -y --no-install-recommends desktop-file-utils appstream
@@ -63,10 +95,10 @@ jobs:
       - name: Remove it
         run: |
           apt-get remove -y slash-terminal
-          test ! -e /usr/share/slash-terminal
           test ! -e /usr/bin/slash-terminal
+          test -z "$(find /usr -iname '*slash*terminal*')"
 
-  # A bare system and an ordinary user: the installer has to fetch the libraries.
+  # A bare system and an ordinary user: the installer has to fetch the tools.
   source:
     name: From source
     runs-on: ubuntu-latest
@@ -76,7 +108,7 @@ jobs:
       - name: Add a user who can use sudo
         run: |
           apt-get update
-          apt-get install -y --no-install-recommends sudo
+          apt-get install -y --no-install-recommends sudo ca-certificates
           useradd --create-home tester
           echo "tester ALL=(ALL) NOPASSWD: ALL" > /etc/sudoers.d/tester
           cp -r . /home/tester/slash-terminal
@@ -91,20 +123,20 @@ jobs:
             bash scripts/install.sh --yes
             ~/.local/bin/slash-terminal --version
             bash scripts/uninstall.sh
-            test ! -e ~/.local/bin/slash-terminal
-            test ! -e ~/.local/share/slash-terminal'
+            test -z "$(find ~/.local ~/.config -iname "*slash*terminal*" 2>/dev/null)"'
 
   lint:
-    name: Lint and docs
+    name: Lint
     runs-on: ubuntu-latest
+    container: ubuntu:26.04
     steps:
-      - uses: actions/checkout@v5
-      - name: Check for unused imports and undefined names
+      - name: Install the tools
         run: |
-          sudo apt-get update
-          sudo apt-get install -y --no-install-recommends pyflakes3 shellcheck
-          pyflakes3 main.py application files tests tools
+          apt-get update
+          apt-get install -y --no-install-recommends $BUILD \
+            rustfmt rust-clippy shellcheck
+      - uses: actions/checkout@v5
+      - run: cargo fmt --all --check
+      - run: cargo clippy --locked --workspace --all-targets -- -D warnings
       - name: Check the shell scripts
-        run: shellcheck -S warning scripts/*.sh tools/*.sh tests/*.sh
-      - name: Check the test list is up to date
-        run: python3 tools/test-report.py --check
+        run: shellcheck -S warning scripts/*.sh tools/*.sh tests/*.sh "data/Open in Slash Terminal"

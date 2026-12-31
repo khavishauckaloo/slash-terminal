@@ -2,14 +2,14 @@
 
 Slash Terminal is one GTK application with a VTE widget for each terminal. VTE
 draws the text and speaks to the shell. Everything around it, such as tabs,
-panes, search and the palette, is Python.
+panes, search and the palette, is Rust.
 
 ```mermaid
 flowchart TD
-    A[App grid, command line, Files] --> B[app.py: one process]
-    B --> C[window.py and features.py: windows and actions]
-    C --> D[tabs.py] --> E[split.py: up to four panes]
-    E --> F[terminal.py: VTE, PTY and your shell]
+    A[App grid, command line, Files] --> B[app.rs: one process]
+    B --> C[window.rs and actions.rs: windows and actions]
+    C --> D[tabs.rs] --> E[split.rs: up to four panes]
+    E --> F[terminal.rs: VTE, PTY and your shell]
     F -- marks when commands start and end --> C
     B --> G[(session.json)]
     C --> H[(saved.json)]
@@ -19,31 +19,49 @@ flowchart TD
 
 | File | Job |
 |---|---|
-| `main.py` | Checks the dependencies and starts the app |
-| `application/app.py` | Options, windows, saved tabs, password and update notices |
-| `application/window.py`, `features.py` | A window and its actions |
-| `application/tabs.py`, `split.py` | The tab bar, and the tree of panes in each tab |
-| `application/terminal.py` | One terminal: shell, PTY, search, links, command tracking |
-| `application/integration.py`, `shell/` | Starts the shell so that it reports its commands |
-| `application/menu.py`, `commands.py`, `shortcuts.py`, `palette.py` | Menus, the list of actions, keys and the palette |
-| `application/search.py`, `pickers.py`, `overview.py` | Find, find in all tabs, keyboard selection, all tabs |
-| `application/store.py`, `userdata.py` | Saved tabs, and saved commands and groups |
-| `application/paths.py`, `containers.py` | File paths in the output, and containers |
-| `application/defaultterm.py`, `releases.py`, `update.py` | Default terminal, new releases, restarting after an update |
-| `application/paste.py`, `notice.py`, `uninstall.py` | Paste check, small messages, uninstall |
-| `application/theme.py`, `styles/application.css` | The one look |
-| `application/identity.py` | Name, IDs and version |
-| `files/` | The menu entry in Files |
+| `src/main.rs` | Starts the app |
+| `src/app.rs`, `options.rs` | Command line, windows, saved tabs, password and update notices |
+| `src/window.rs`, `actions.rs` | A window and what its menus and keys do |
+| `src/tabs.rs`, `split.rs` | The tab bar, and the tree of panes in each tab |
+| `src/terminal.rs`, `vte_extra.rs` | One terminal: shell, PTY, search, links, command tracking |
+| `src/integration.rs`, `shell/` | Starts the shell so that it reports its commands |
+| `src/process.rs` | What runs in a terminal, read from `/proc` |
+| `src/menu.rs`, `commands.rs`, `shortcuts.rs`, `palette.rs` | Menus, the list of actions, keys and the palette |
+| `src/search.rs`, `pickers.rs`, `overview.rs` | Find, find in all tabs, keyboard selection, all tabs |
+| `src/store.rs`, `userdata.rs`, `dirs.rs` | Saved tabs, saved commands and groups, and where they go |
+| `src/paths.rs`, `containers.rs` | File paths in the output, and containers |
+| `src/defaultterm.rs`, `releases.rs`, `update.rs` | Default terminal, new releases, restarting after an update |
+| `src/system.rs` | The only way out of the app: browser, editor, Files, notifications |
+| `src/paste.rs`, `notice.rs`, `timer.rs`, `uninstall.rs` | Paste check, small messages, timers, uninstall |
+| `src/theme.rs`, `styles/application.css` | The one look |
+| `src/identity.rs` | Name, IDs and version |
+| `files-menu/` | The menu entry in Files |
+| `data/` | The desktop file and app details |
+
+## Rust and GTK
+
+GTK owns its widgets and calls back into the app at any time. Two rules keep
+that safe:
+
+- State lives in `Cell` and `RefCell`. A `RefCell` is never held while calling
+  GTK, because GTK may call straight back and borrow it again. The random
+  actions in `tests/window/stress.rs` look for places that break this.
+- Callbacks hold weak references, so closing a tab or window frees it. The
+  window tests check that too.
+
+`unsafe` is only in `process.rs`, `vte_extra.rs`, `update.rs`, `dirs.rs` and
+`files-menu/`, around calls that have no safe version. Each one says why it is
+sound.
 
 ## One process
 
-`app.py` is a `Gio.Application`. Running `slash-terminal --tab` a second time
+`app.rs` is a `gio::Application`. Running `slash-terminal --tab` a second time
 passes its options, folder and environment to the process already running, then
 exits. That is how `--tab`, `--split` and `--toggle` reach the open window.
 
 GLib removes a `--` when nothing after it starts with a dash, so `-- top` would
-arrive as an unknown option. `main.py` puts a marker after it, and `parse_args`
-takes the marker out again.
+arrive as an unknown option. `options::protect` puts a marker after it, and
+`options::parse` takes the marker out again.
 
 ## Knowing what a command did
 
@@ -54,7 +72,7 @@ fails, the shell has to say so.
 flowchart LR
     S[Your shell files] --> G[shell/gap.*: hooks added in memory]
     G -- escape sequence --> V[VTE termprop]
-    V --> T[terminal.py: exit code, time, row]
+    V --> T[terminal.rs: exit code, time, row]
     T --> N[Dot, message, notification, jumps]
 ```
 
@@ -64,13 +82,14 @@ flowchart LR
 | fish | `--init-command` |
 | zsh | `ZDOTDIR` points at a folder that hands back to yours |
 
-Your own files are read and never written. The app keeps a private copy of
-`shell/` while it runs, so an update in the background cannot change it under
+Your own files are read and never written. The files in `shell/` are part of the
+program. It writes them to a private folder when it starts and deletes that
+folder when it quits, so an update in the background cannot change them under
 open tabs. In any other shell, the app is a plain terminal without these extras.
 
 ## Panes
 
-A tab holds a tree. Each node is a terminal or a `Gtk.Paned` with two children,
+A tab holds a tree. Each node is a terminal or a `gtk::Paned` with two children,
 so any mix of right and down works. The same tree is saved as nested lists:
 
 ```json
@@ -112,7 +131,10 @@ something other than the shell is still running.
 | Default terminal | Write the desktop's own list as well as the general one | The desktop's list is read first, so the general one alone can be ignored |
 | Global show and hide key | `--toggle` | Wayland does not let an app claim a key |
 | Updating while open | Offer a restart | The running copy keeps working until you are ready |
-| Python cache files | Never written by the package | Removing it leaves nothing in `/usr` |
+| Style, icons and shell files | Built into the program | One file to install, and nothing it needs can go missing |
+| Checking for a release | GLib's own network code | A web library would make the program several times larger for one request |
+| Starting a shell | A direct call to VTE | The binding runs a callback between fork and exec, where freeing memory can hang |
+| Files menu | A small library of its own | Files loads it by itself, so the app does not have to be running |
 
 ## Known limits
 
@@ -123,6 +145,6 @@ something other than the shell is still running.
 
 ## Release
 
-Change `VERSION` in `application/identity.py`, add a section to
-[CHANGELOG.md](CHANGELOG.md) and push a `v*` tag. The release workflow runs the
+Change `version` in `Cargo.toml`, add a section to [CHANGELOG.md](CHANGELOG.md)
+and push a `v*` tag. The release workflow runs the
 tests, builds the `.deb` and publishes it. See [CONTRIBUTING.md](CONTRIBUTING.md).

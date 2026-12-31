@@ -1,0 +1,19 @@
+[Desktop Entry]
+Type=Application
+Name=Slash Terminal
+Comment=A native Linux terminal with one fixed, quiet look
+Exec="/usr/bin/slash-terminal"
+TryExec=/usr/bin/slash-terminal
+Icon=io.github.khavishauckaloo.SlashTerminal
+Terminal=false
+Categories=System;TerminalEmulator;
+Keywords=slash;terminal;shell;prompt;command;commandline;
+StartupNotify=true
+StartupWMClass=io.github.khavishauckaloo.SlashTerminal
+Actions=new-window;
+X-TerminalArgExec=--
+X-TerminalArgDir=--working-directory=
+
+[Desktop Action new-window]
+Name=New Window
+Exec="/usr/bin/slash-terminal"

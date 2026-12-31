@@ -1,0 +1,5 @@
+#!/bin/sh
+# Files > right-click > Scripts. Used when the app is installed from source.
+folder="$(printf '%s' "$NAUTILUS_SCRIPT_SELECTED_FILE_PATHS" | head -n 1)"
+[ -d "$folder" ] || folder="$PWD"
+exec "$HOME/.local/bin/slash-terminal" --working-directory="$folder"

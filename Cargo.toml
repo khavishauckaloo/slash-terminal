@@ -1,0 +1,33 @@
+[package]
+name = "slash-terminal"
+version = "1.0.0"
+description = "A native Linux terminal with one fixed, quiet look"
+authors = ["Khavish Auckaloo <a.khavish.personal@gmail.com>"]
+license = "Apache-2.0"
+repository = "https://github.com/khavishauckaloo/slash-terminal"
+edition = "2021"
+rust-version = "1.92"
+publish = false
+
+[workspace]
+members = ["files-menu"]
+
+[dependencies]
+adw = { package = "libadwaita", version = "0.9", features = ["v1_5"] }
+gio = { version = "0.22", features = ["v2_80"] }
+glib-unix = "0.22"
+gtk = { package = "gtk4", version = "0.11", features = ["v4_14"] }
+libc = "0.2"
+serde_json = "1"
+vte = { package = "vte4", version = "0.10", features = ["v0_78"] }
+
+[profile.release]
+codegen-units = 1
+lto = true
+strip = true
+
+# Prints its own results, because it needs the main thread for GTK.
+[[test]]
+name = "window"
+path = "tests/window/main.rs"
+harness = false

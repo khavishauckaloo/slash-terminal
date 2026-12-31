@@ -5,7 +5,8 @@
 Run this before every commit. If it passes, CI should pass.
 
 ```bash
-bash tools/test.sh && python3 tools/test-report.py --check
+cargo fmt --all --check && cargo clippy --workspace --all-targets -- -D warnings
+bash tools/test.sh
 ```
 
 ## Setting up
@@ -13,7 +14,7 @@ bash tools/test.sh && python3 tools/test-report.py --check
 ```bash
 git clone https://github.com/khavishauckaloo/slash-terminal.git
 cd slash-terminal
-sudo apt install python3-gi gir1.2-gtk-4.0 gir1.2-adw-1 gir1.2-vte-3.91 fonts-liberation
+sudo apt install cargo rustfmt rust-clippy build-essential libgtk-4-dev libadwaita-1-dev libvte-2.91-gtk4-dev glib-networking fonts-liberation
 bash scripts/dev.sh
 ```
 
@@ -24,8 +25,9 @@ Close an installed copy first, or `dev.sh` will only open a window in it.
 | When | Do this |
 |---|---|
 | Always | `bash tools/test.sh` |
-| You added, removed or renamed a test | `python3 tools/test-report.py`, then commit `TESTING.md` |
-| You added an action or a shortcut | Add it to `application/commands.py` and to the README. A test compares them |
+| You added, removed or renamed a test | `UPDATE_TEST_LIST=1 cargo test --test project`, then commit `TESTING.md` |
+| You added an action or a shortcut | Add it to `src/commands.rs` and to the README. A test compares them |
+| You added or removed a dependency | Update its licence in `data/third-party.txt` |
 | You changed how something looks | Replace the picture in `docs/screenshots/` and `.github/app/` |
 
 ## What CI runs
@@ -35,8 +37,7 @@ On every push to `main` and every pull request:
 1. Every test in bash, fish and zsh, with a coverage check.
 2. The `.deb` is built, installed with `apt`, checked and removed again. The
    source installer is run on a bare system too.
-3. `pyflakes` on the Python files and `shellcheck` on the scripts.
-4. `tools/test-report.py --check`.
+3. `cargo fmt`, `cargo clippy` and `shellcheck`. A warning fails the run.
 
 ## Versions
 
@@ -50,7 +51,8 @@ Changes to documentation, CI or tests do not need a new version.
 
 ## Making a release
 
-1. Change `VERSION` in `application/identity.py`.
+1. Change `version` in `Cargo.toml` and `files-menu/Cargo.toml`, run `cargo check`
+   so `Cargo.lock` follows, and add the version to `data/*.metainfo.xml`.
 2. Add a section at the top of `CHANGELOG.md`. It becomes the release notes, so
    write it for the people who use the app.
 3. Commit, then push a tag:
@@ -60,4 +62,4 @@ git tag -a v1.0.1 -m "Slash Terminal 1.0.1"
 git push origin v1.0.1
 ```
 
-The workflow stops if the tag and `VERSION` differ, or if a test fails.
+The workflow stops if the tag and the version differ, or if a test fails.

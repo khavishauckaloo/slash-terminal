@@ -1,8 +1,6 @@
-__pycache__/
-*.py[cod]
+target/
 dist/
 
 # Coverage output
-.coverage
-.coverage.*
-coverage-html/
+coverage/
+*.profraw

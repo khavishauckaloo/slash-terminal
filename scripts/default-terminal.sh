@@ -4,8 +4,12 @@
 # from the system.
 set -euo pipefail
 
-src="$(cd "$(dirname "$0")/.." && pwd)"
-exec python3 -B -c 'import sys
-sys.path.insert(0, sys.argv[1])
-from application.defaultterm import main
-sys.exit(main(sys.argv[2:]))' "$src" "$@"
+case "${1:-}" in
+    set|unset) ;;
+    *) echo "Usage: scripts/default-terminal.sh set|unset"; exit 2 ;;
+esac
+for program in "$HOME/.local/bin/slash-terminal" /usr/bin/slash-terminal; do
+    [ -x "$program" ] && exec "$program" "--$1-default"
+done
+echo "Slash Terminal is not installed."
+exit 1

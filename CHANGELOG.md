@@ -20,10 +20,11 @@ Initial release.
 
 ### Installing and removing
 
-- A `.deb` for Ubuntu, and an installer from source that needs no password.
+- A `.deb` for Ubuntu on 64-bit Intel and AMD, and an installer that builds it
+  from source.
 - Uninstall from the app menu or with `apt`.
 
 ### Requirements
 
-- Linux with GTK 4, libadwaita 1.5 and VTE 0.78 or newer. Tested on
+- Linux with GTK 4.14, libadwaita 1.5 and VTE 0.78 or newer. Tested on
   Ubuntu 26.04.

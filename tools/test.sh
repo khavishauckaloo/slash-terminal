@@ -7,6 +7,8 @@
 set -uo pipefail
 cd "$(dirname "$0")/.." || exit 2
 
+least=90  # per cent of the lines that must run
+
 coverage=
 [ "${1:-}" = "--coverage" ] && { coverage=1; shift; }
 shells=("$@")
@@ -23,39 +25,63 @@ for tool in xvfb-run dbus-run-session openbox; do
     }
 done
 
+# Cargo keeps its files in the real home folder.
+export CARGO_HOME="${CARGO_HOME:-$HOME/.cargo}" RUSTUP_HOME="${RUSTUP_HOME:-$HOME/.rustup}"
 HOME="$(mktemp -d)"
 trap 'rm -rf "$HOME"' EXIT
 export HOME LANG=C.UTF-8 GDK_BACKEND=x11 GSK_RENDERER=cairo GTK_A11Y=none
 export SLASH_TERMINAL_NO_UPDATE_CHECK=1
 unset XDG_CONFIG_HOME XDG_STATE_HOME XDG_DATA_HOME WAYLAND_DISPLAY
 
-python=(/usr/bin/python3)
+target="${CARGO_TARGET_DIR:-target}"
 if [ -n "$coverage" ]; then
-    export COVERAGE_FILE="$PWD/.coverage"
-    "${python[@]}" -m coverage erase
-    python+=(-m coverage run -p)
+    # The programs LLVM ships for the version Rust was built with.
+    llvm="$(rustc --version --verbose | sed -n 's/^LLVM version: \([0-9]*\).*/\1/p')"
+    profdata="$(command -v "llvm-profdata-$llvm" || command -v llvm-profdata)"
+    cov="$(command -v "llvm-cov-$llvm" || command -v llvm-cov)"
+    if [ -z "$profdata" ] || [ -z "$cov" ]; then
+        echo "Missing LLVM's coverage tools. Run: sudo apt install llvm-$llvm"
+        exit 2
+    fi
+    target="$target/coverage"
+    export CARGO_TARGET_DIR="$target" RUSTFLAGS="-C instrument-coverage"
+    export LLVM_PROFILE_FILE="$PWD/coverage/%p-%m.profraw"
+    rm -rf coverage
+    mkdir -p coverage
 fi
+
+cargo build --locked || exit 1
+cargo test --locked --no-run 2>&1 | tee "$HOME/built" || exit 1
+window="$(sed -n 's/.*tests\/window\/main.rs (\(.*\)).*/\1/p' "$HOME/built")"
 
 failed=0
 echo "== Unit tests"
-"${python[@]}" -m unittest tests/test_args.py tests/test_features.py \
-    tests/test_project.py || failed=1
+cargo test --locked --test options --test parts --test project || failed=1
 
 echo "== Starting the app"
 SHELL=/bin/bash xvfb-run -a dbus-run-session \
-    bash tests/launch_test.sh || failed=1
+    bash tests/launch_test.sh "$target/debug/slash-terminal" || failed=1
 
 for name in "${shells[@]}"; do
     echo "== Window, $name"
     # shellcheck disable=SC2016  # expanded by the inner shell
-    timeout 1200 xvfb-run -a -s "-screen 0 1280x800x24" dbus-run-session \
+    timeout 1500 xvfb-run -a -s "-screen 0 1280x800x24" dbus-run-session \
         bash -c 'openbox >/dev/null 2>&1 & sleep 1; "$@"' run \
-        "${python[@]}" tests/live_test.py "$name" || failed=1
+        "$window" "$name" || failed=1
 done
 
 if [ -n "$coverage" ]; then
-    /usr/bin/python3 -m coverage combine -q
-    /usr/bin/python3 -m coverage report || failed=1
+    "$profdata" merge -sparse coverage/*.profraw -o coverage/all.profdata || exit 1
+    objects=()
+    while read -r program; do
+        objects+=(--object "$program")
+    done < <(sed -n 's/.*tests\/.* (\(.*\)).*/\1/p' "$HOME/built")
+    "$cov" report "$target/debug/slash-terminal" "${objects[@]}" \
+        --instr-profile coverage/all.profdata \
+        --sources src | tee coverage/report.txt
+    lines="$(awk '$1 == "TOTAL" {print int($10)}' coverage/report.txt)"
+    echo "Lines covered: ${lines:-0}%, at least $least% wanted"
+    [ "${lines:-0}" -ge "$least" ] || failed=1
 fi
 [ "$failed" = 0 ] && echo "Everything passed." || echo "Something failed."
 exit "$failed"

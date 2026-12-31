@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<component type="desktop-application">
+  <id>io.github.khavishauckaloo.SlashTerminal</id>
+  <name>Slash Terminal</name>
+  <summary>A native Linux terminal with one fixed, quiet look</summary>
+  <metadata_license>CC0-1.0</metadata_license>
+  <project_license>Apache-2.0</project_license>
+  <developer id="io.github.khavishauckaloo"><name>Khavish Auckaloo</name></developer>
+  <description>
+    <p>Slash Terminal runs the shell you already use, in one dark look with
+    nothing to set up. It has tabs, panes, search and a command palette.</p>
+  </description>
+  <url type="homepage">https://github.com/khavishauckaloo/slash-terminal</url>
+  <url type="bugtracker">https://github.com/khavishauckaloo/slash-terminal/issues</url>
+  <content_rating type="oars-1.1"/>
+  <launchable type="desktop-id">io.github.khavishauckaloo.SlashTerminal.desktop</launchable>
+  <releases><release version="1.0.0" date="2026-12-31"/></releases>
+</component>

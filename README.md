@@ -66,21 +66,22 @@ not change your desktop. Programs can still use 16, 256 and true colour.
 | Ubuntu 26.04 with GNOME | ✅ Tested |
 | Other distributions and desktops | ⚠️ Not tried |
 
-It needs GTK 4, libadwaita 1.5 and VTE 0.78 or newer. There is no Windows or
+It needs GTK 4.14, libadwaita 1.5 and VTE 0.78 or newer. There is no Windows or
 macOS version.
 
 ## Installing
 
 ### Package (Ubuntu)
 
-Download [slash-terminal_all.deb](https://github.com/khavishauckaloo/slash-terminal/releases/latest/download/slash-terminal_all.deb),
+Download [slash-terminal_amd64.deb](https://github.com/khavishauckaloo/slash-terminal/releases/latest/download/slash-terminal_amd64.deb),
 then, in the folder it is in:
 
 ```bash
-sudo apt install ./slash-terminal_all.deb
+sudo apt install ./slash-terminal_amd64.deb
 ```
 
-Open **Slash Terminal** from the app grid, or run `slash-terminal`.
+Open **Slash Terminal** from the app grid, or run `slash-terminal`. The package
+is for 64-bit Intel and AMD computers. On ARM, install from source.
 
 ### From source
 
@@ -90,10 +91,11 @@ cd slash-terminal
 bash scripts/install.sh
 ```
 
-This installs for your user only. If a library is missing, it asks before
-installing it with `apt`, which is the only step that needs your password. Add
-`--yes` to skip the question. On systems without `apt`, it tells you what to
-install. Use one method or the other, not both.
+This builds the app, which takes a few minutes, and installs it for your user
+only. If a build tool or library is missing, it asks before installing it with
+`apt`, which is the only step that needs your password. Add `--yes` to skip the
+question. On systems without `apt`, it tells you what to install. Use one method
+or the other, not both.
 
 ## Getting started
 
@@ -167,7 +169,7 @@ never edited.
 
 ### Text and files
 
-- `Ctrl+click` opens a link, or a file path such as `src/app.py:42` in your
+- `Ctrl+click` opens a link, or a file path such as `src/main.rs:42` in your
   editor at that line. Links to anything other than web pages, FTP and mail
   are not opened.
 - Pasting several lines, or anything with `sudo`, asks first and shows you the
@@ -179,8 +181,8 @@ never edited.
 ### Right-click
 
 The terminal, each tab and folders in Files have their own menu. The one in
-Files, **Open in Slash Terminal**, needs `python3-nautilus`. Run `nautilus -q`
-once after installing.
+Files is **Open in Slash Terminal**. Run `nautilus -q` once after installing to
+see it. If you installed from source, it is under **Scripts** in the same menu.
 
 <p align="center">
   <img src="docs/screenshots/menu.png" alt="The right-click menu">
@@ -325,7 +327,7 @@ back.
 | Problem | Fix |
 |---|---|
 | `Ctrl+Alt+T` opens another terminal | Run `xdg-terminal-exec --print-id` to see which one is chosen, then use **Set as Default Terminal** |
-| **Open in Slash Terminal** is missing in Files | `sudo apt install python3-nautilus`, then `nautilus -q` |
+| **Open in Slash Terminal** is missing in Files | Run `nautilus -q`, then open Files again. From source, look under **Scripts** |
 | No exit codes, history jumps or tab dots | They need bash, fish or zsh. Other shells work without them |
 | Typing does nothing | Read-only may be on: `Ctrl+Shift+L` |
 | The screen shows garbled characters | **Reset**: `Ctrl+Shift+S` |
@@ -352,7 +354,7 @@ bash scripts/uninstall.sh           # if you installed from source
 
 ## For developers
 
-Python 3 with GTK 4, libadwaita and VTE through PyGObject.
+Rust with GTK 4, libadwaita and VTE through [gtk-rs](https://gtk-rs.org).
 
 - [ARCHITECTURE.md](ARCHITECTURE.md): how the code fits together
 - [TESTING.md](TESTING.md): what is tested and how to run it
@@ -360,7 +362,7 @@ Python 3 with GTK 4, libadwaita and VTE through PyGObject.
 - [CHANGELOG.md](CHANGELOG.md): what changed in each version
 
 ```bash
-bash scripts/dev.sh              # run without installing
+bash scripts/dev.sh              # build and run without installing
 bash tools/test.sh bash          # run the tests away from your desktop
 bash scripts/build-deb.sh        # build dist/*.deb
 ```

@@ -1,0 +1,34 @@
+//! Slash Terminal: a native Linux terminal with one fixed look.
+
+pub mod actions;
+pub mod app;
+pub mod commands;
+pub mod containers;
+pub mod defaultterm;
+pub mod dirs;
+pub mod identity;
+pub mod integration;
+pub mod menu;
+pub mod notice;
+pub mod options;
+pub mod overview;
+pub mod palette;
+pub mod paste;
+pub mod paths;
+pub mod pickers;
+pub mod process;
+pub mod releases;
+pub mod search;
+pub mod shortcuts;
+pub mod split;
+pub mod store;
+pub mod system;
+pub mod tabs;
+pub mod terminal;
+pub mod theme;
+pub mod timer;
+pub mod uninstall;
+pub mod update;
+pub mod userdata;
+pub mod vte_extra;
+pub mod window;

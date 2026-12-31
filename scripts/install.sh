@@ -1,13 +1,15 @@
 #!/usr/bin/env bash
-# Install for the current user only.
+# Build and install for the current user only.
 #
-#   bash scripts/install.sh          asks before installing missing libraries
-#   bash scripts/install.sh --yes    installs them without asking
+#   bash scripts/install.sh          asks before installing what is missing
+#   bash scripts/install.sh --yes    installs it without asking
 #
-# Only the libraries need sudo. The app itself goes in your home folder.
+# Only the build tools and libraries need sudo. The app itself goes in your
+# home folder.
 set -euo pipefail
 
-packages=(python3 python3-gi gir1.2-gtk-4.0 gir1.2-adw-1 gir1.2-vte-3.91 fonts-liberation)
+packages=(cargo build-essential pkg-config libgtk-4-dev libadwaita-1-dev
+          libvte-2.91-gtk4-dev glib-networking fonts-liberation)
 
 yes=
 case "${1:-}" in
@@ -23,35 +25,36 @@ if [ -n "${SUDO_USER:-}" ] && [ "$(id -u)" = 0 ]; then
 fi
 
 src="$(cd "$(dirname "$0")/.." && pwd)"
-
 . "$src/scripts/lib.sh"
 
 data="${XDG_DATA_HOME:-$HOME/.local/share}"
 bin="$HOME/.local/bin"
-dest="$data/$slug"
 
-if [ -e "/usr/share/$slug" ]; then
+if [ -e "/usr/bin/$slug" ]; then
     echo "The $slug package is already installed. Remove it first:"
     echo "  sudo apt remove $slug"
     exit 1
 fi
 
-ready() {
-    /usr/bin/python3 - 2>/dev/null <<'PYTHON'
-import gi
-for name, version in (("Gtk", "4.0"), ("Adw", "1"), ("Vte", "3.91")):
-    gi.require_version(name, version)
-from gi.repository import Adw, Vte
-assert (Adw.MAJOR_VERSION, Adw.MINOR_VERSION) >= (1, 5)
-assert (Vte.MAJOR_VERSION, Vte.MINOR_VERSION) >= (0, 78)
-PYTHON
+wanted_rust="$(sed -n 's/^rust-version = "\(.*\)"$/\1/p' "$src/Cargo.toml")"
+
+at_least() {  # wanted found
+    [ "$(printf '%s\n%s\n' "$1" "$2" | sort -V | head -n 1)" = "$1" ]
 }
 
-install_libraries() {
+ready() {
+    command -v cc >/dev/null && command -v cargo >/dev/null &&
+        at_least "$wanted_rust" "$(rustc --version | cut -d ' ' -f 2)" &&
+        pkg-config --exists "gtk4 >= 4.14" "libadwaita-1 >= 1.5" \
+            "vte-2.91-gtk4 >= 0.78" 2>/dev/null
+}
+
+install_packages() {
     local admin=()
     if ! command -v apt-get >/dev/null; then
         echo "Install these with your package manager, then run this again:"
-        echo "  Python 3 with PyGObject, GTK 4, libadwaita 1.5 and VTE 0.78 or newer"
+        echo "  Rust $wanted_rust, a C compiler, pkg-config, and the development files of"
+        echo "  GTK 4.14, libadwaita 1.5 and VTE 0.78 or newer"
         return 1
     fi
     if [ "$(id -u)" != 0 ]; then
@@ -61,7 +64,7 @@ install_libraries() {
         fi
         admin=(sudo)
     fi
-    echo "These libraries are needed:"
+    echo "These packages are needed to build it:"
     echo "  ${packages[*]}"
     if [ -z "$yes" ]; then
         local answer=
@@ -76,22 +79,24 @@ install_libraries() {
 }
 
 if ! ready; then
-    install_libraries || exit 1
+    install_packages || exit 1
     if ! ready; then
-        echo "The libraries on this system are too old."
-        echo "$name needs libadwaita 1.5 and VTE 0.78 or newer."
+        echo "The packages on this system are too old."
+        echo "$name needs Rust $wanted_rust, GTK 4.14, libadwaita 1.5 and VTE 0.78 or newer."
+        echo "A newer Rust is at https://rustup.rs"
         exit 1
     fi
 fi
 
-rm -rf "$dest"
-mkdir -p "$bin"
-copy_app "$dest"
+echo "Building. This takes a few minutes the first time."
+cargo build --release --locked --manifest-path "$src/Cargo.toml"
+built="${CARGO_TARGET_DIR:-$src/target}/release/$slug"
 
-printf '#!/bin/sh\nexec /usr/bin/python3 "%s/main.py" "$@"\n' "$dest" > "$bin/$slug"
-chmod 755 "$bin/$slug"
-
-write_desktop_files "$data" "$bin/$slug"
+# Replace it in one step, so a copy that is running is not disturbed.
+install -Dm755 "$built" "$bin/$slug.new"
+mv "$bin/$slug.new" "$bin/$slug"
+install_data "$data" "$bin/$slug"
+install -Dm755 "$src/data/Open in $name" "$data/nautilus/scripts/Open in $name"
 
 command -v update-desktop-database >/dev/null && update-desktop-database -q "$data/applications" || true
 # Tell the desktop the icon folder changed, without creating a cache file.
