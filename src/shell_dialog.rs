@@ -54,6 +54,8 @@ impl ShellDialog {
         option.append(&login_row);
         let note = label("", "dim");
         note.set_wrap(true);
+        // Wrap to the dialog's width instead of widening it.
+        note.set_max_width_chars(40);
         note.set_xalign(0.0);
 
         let body = gtk::Box::new(gtk::Orientation::Vertical, 12);
@@ -65,6 +67,7 @@ impl ShellDialog {
             side(&body, 16);
         }
         body.set_margin_top(4);
+        body.set_width_request(488);
         // The list scrolls on its own, so the switch below it is always in view.
         let scroller = gtk::ScrolledWindow::builder()
             .hscrollbar_policy(gtk::PolicyType::Never)
@@ -97,7 +100,7 @@ impl ShellDialog {
         let dialog = adw::Dialog::builder()
             .title("Shell")
             .child(&view)
-            .content_width(520)
+            .follows_content_size(true)
             .build();
 
         let state = State::now(&window.environment());

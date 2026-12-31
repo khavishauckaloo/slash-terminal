@@ -6,4 +6,4 @@ have open. When a command fails it shows the exit code and how long it took, and
 your tabs come back the next time you open it.
 
 Made for Linux, and tested on Ubuntu. It uses your own shell, whether that is
-bash, fish or zsh.
+bash, fish or zsh, and you can pick another one from the menu.

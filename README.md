@@ -51,13 +51,12 @@
 
 Slash Terminal is a terminal for the Linux desktop. It runs the shell you
 already use, with your own prompt, aliases and settings, and adds tabs, panes,
-search and a command palette around it.
+search and a command palette around it. To use a different shell, choose it under
+[**Shell**](#shell) in the menu.
 
 It has one dark look, the same as [my website](https://khavishauckaloo.github.io),
 and no appearance settings. Your desktop theme does not change it, and it does
 not change your desktop. Programs can still use 16, 256 and true colour.
-
-[Watch a short demo](docs/demo.mp4) (40 seconds, no sound).
 
 ## Systems tested
 
@@ -122,7 +121,16 @@ on regular expressions. **Find in All Tabs** is in the palette.
   <img src="docs/screenshots/find.png" alt="A match highlighted by the find bar">
 </p>
 
-### 4. Close it
+### 4. Choose your shell
+
+New tabs run your login shell. To use another one, open the menu, choose
+**Shell**, pick it from the list and press **Save**.
+
+<p align="center">
+  <img src="docs/screenshots/mainmenu.png" alt="Shell in the main menu">
+</p>
+
+### 5. Close it
 
 Your tabs, folders, titles and panes come back next time. Running programs and
 old output do not.
@@ -190,20 +198,51 @@ see it. If you installed from source, it is under **Scripts** in the same menu.
 
 ### Shell
 
-New tabs run your login shell. **Shell** in the menu lists the shells on this
-computer, so you can open one in a new tab or use another one:
-
-- **Save** uses it for new tabs and panes. Open tabs keep their shell.
-- **Also make it my login shell** changes it for your account too. A tab opens
-  and asks for your password, and other terminals use it after you log out and
-  back in.
-- **Reset** goes back to following your login shell.
-
-The list updates as shells are installed and removed. If the one you chose is
-removed, new tabs use your login shell again.
+**Shell** in the menu, or **Choose Shell** in the palette, lists the shells on
+this computer with where each one is. It marks your login shell and the one new
+tabs use.
 
 <p align="center">
-  <img src="docs/screenshots/shell.png" alt="Choosing a shell">
+  <img src="docs/screenshots/shell.png" alt="The list of shells">
+</p>
+
+| Button | What it does |
+|---|---|
+| **Save** | New tabs and panes run the shell you picked |
+| **Also make it my login shell** | Turn this on before **Save** to change it for your account too |
+| **Open in New Tab** | Tries a shell once, without saving |
+| **Reset** | Goes back to following your login shell |
+| **Cancel** | Closes the list without changing anything |
+
+Open tabs keep their shell, so nothing running is closed. Before anything is
+saved, you are told what happens next:
+
+| New tabs only | Login shell |
+|---|---|
+| ![Confirming a shell for new tabs](docs/screenshots/shell-save.png) | ![Steps for changing the login shell](docs/screenshots/shell-login.png) |
+
+For a login shell, a tab opens and asks for your password. It is typed straight
+into `chsh`, the system's own tool, and the app never sees or keeps it. Slash
+Terminal uses the new shell at once. Other terminals use it after you log out
+and back in. Only shells listed in `/etc/shells` can be a login shell.
+
+The list updates as shells are installed and removed. If the one you chose is
+removed, new tabs use your login shell again and you are told.
+
+bash, fish and zsh work with everything. Other shells, marked **Basic**, run
+normally with these differences:
+
+| Works in every shell | Needs bash, fish or zsh |
+|---|---|
+| Tabs, windows and panes | Blank line after each command |
+| Find, copy and paste | Success or failure marker on tabs |
+| Links and zoom | Long-command notification |
+| Folder in the tab title | Jumping between commands |
+| Warning before closing a running program | Copy or save the last command or output |
+| SSH and administrator markers | Command history from the shell |
+
+<p align="center">
+  <img src="docs/screenshots/shell-basic.png" alt="A basic shell and what it lacks">
 </p>
 
 ### Containers

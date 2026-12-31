@@ -8,7 +8,8 @@
   <developer id="io.github.khavishauckaloo"><name>Khavish Auckaloo</name></developer>
   <description>
     <p>Slash Terminal runs the shell you already use, in one dark look with
-    nothing to set up. It has tabs, panes, search and a command palette.</p>
+    nothing to set up. It has tabs, panes, search and a command palette, and you
+    can pick another shell from the menu.</p>
   </description>
   <url type="homepage">https://github.com/khavishauckaloo/slash-terminal</url>
   <url type="bugtracker">https://github.com/khavishauckaloo/slash-terminal/issues</url>
