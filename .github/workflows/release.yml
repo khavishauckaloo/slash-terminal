@@ -25,7 +25,7 @@ jobs:
         run: |
           version="$(sed -n 's/^version = "\(.*\)"$/\1/p' Cargo.toml | head -n 1)"
           test "v$version" = "$GITHUB_REF_NAME"
-      - uses: actions/download-artifact@v5
+      - uses: actions/download-artifact@v7
         with:
           pattern: package-*
           merge-multiple: true
