@@ -90,22 +90,22 @@ jobs:
         run: |
           apt-get update
           apt-get install -y --no-install-recommends ./dist/*.deb
-          slash-terminal --version
+          xorez-terminal --version
       - name: Start it
         run: |
           apt-get install -y --no-install-recommends xvfb xauth dbus-daemon
           GSK_RENDERER=cairo GTK_A11Y=none xvfb-run -a -s "-noreset" dbus-run-session \
-            bash tests/launch_test.sh /usr/bin/slash-terminal
+            bash tests/launch_test.sh /usr/bin/xorez-terminal
       - name: Check the desktop files
         run: |
           apt-get install -y --no-install-recommends desktop-file-utils appstream
-          desktop-file-validate /usr/share/applications/*.SlashTerminal.desktop
-          appstreamcli validate --no-net /usr/share/metainfo/*.SlashTerminal.metainfo.xml
+          desktop-file-validate /usr/share/applications/*.XorezTerminal.desktop
+          appstreamcli validate --no-net /usr/share/metainfo/*.XorezTerminal.metainfo.xml
       - name: Remove it
         run: |
-          apt-get remove -y slash-terminal
-          test ! -e /usr/bin/slash-terminal
-          test -z "$(find /usr -iname '*slash*terminal*')"
+          apt-get remove -y xorez-terminal
+          test ! -e /usr/bin/xorez-terminal
+          test -z "$(find /usr -iname '*xorez*terminal*')"
 
   # A bare system and an ordinary user: the installer has to fetch the tools.
   source:
@@ -124,19 +124,19 @@ jobs:
           apt-get install -y --no-install-recommends sudo ca-certificates
           useradd --create-home tester
           echo "tester ALL=(ALL) NOPASSWD: ALL" > /etc/sudoers.d/tester
-          cp -r . /home/tester/slash-terminal
-          chown -R tester /home/tester/slash-terminal
+          cp -r . /home/tester/xorez-terminal
+          chown -R tester /home/tester/xorez-terminal
       - name: Install, start and uninstall
         run: |
           su - tester -c '
             set -e
-            cd slash-terminal
+            cd xorez-terminal
             if bash scripts/install.sh < /dev/null; then exit 1; fi   # no answer means no
-            test ! -e ~/.local/bin/slash-terminal
+            test ! -e ~/.local/bin/xorez-terminal
             bash scripts/install.sh --yes
-            ~/.local/bin/slash-terminal --version
+            ~/.local/bin/xorez-terminal --version
             bash scripts/uninstall.sh
-            test -z "$(find ~/.local ~/.config -iname "*slash*terminal*" 2>/dev/null)"'
+            test -z "$(find ~/.local ~/.config -iname "*xorez*terminal*" 2>/dev/null)"'
 
   lint:
     name: Lint
@@ -152,4 +152,4 @@ jobs:
       - run: cargo fmt --all --check
       - run: cargo clippy --locked --workspace --all-targets -- -D warnings
       - name: Check the shell scripts
-        run: shellcheck -S warning scripts/*.sh tools/*.sh tests/*.sh "data/Open in Slash Terminal"
+        run: shellcheck -S warning scripts/*.sh tools/*.sh tests/*.sh "data/Open in Xorez Terminal"

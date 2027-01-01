@@ -56,7 +56,7 @@ mod imp {
 
     #[glib::object_subclass]
     impl ObjectSubclass for Window {
-        const NAME: &'static str = "SlashWindow";
+        const NAME: &'static str = "XorezWindow";
         type Type = super::Window;
         type ParentType = adw::ApplicationWindow;
     }
@@ -95,7 +95,7 @@ impl Window {
             .property("default-height", 600)
             .build();
         window.set_size_request(560, 300);
-        window.add_css_class("slash");
+        window.add_css_class("xorez");
         let imp = window.imp();
         imp.environment.replace(environment);
         imp.persist.set(persist);
@@ -292,7 +292,7 @@ impl Window {
         ));
 
         let row = gtk::Box::builder().spacing(4).build();
-        row.add_css_class("slash-header");
+        row.add_css_class("xorez-header");
         row.append(&mark);
         row.append(single);
         row.append(&imp.tabs.bar);

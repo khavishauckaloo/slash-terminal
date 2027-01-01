@@ -1,10 +1,10 @@
 [package]
-name = "slash-terminal"
-version = "1.2.0"
+name = "xorez-terminal"
+version = "1.0.0"
 description = "A native Linux terminal with one fixed, quiet look"
 authors = ["Khavish Auckaloo <a.khavish.personal@gmail.com>"]
 license = "Apache-2.0"
-repository = "https://github.com/khavishauckaloo/slash-terminal"
+repository = "https://github.com/khavishauckaloo/xorez-terminal"
 edition = "2021"
 rust-version = "1.92"
 publish = false

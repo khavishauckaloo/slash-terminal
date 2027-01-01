@@ -144,7 +144,7 @@ mod imp {
 
     #[glib::object_subclass]
     impl ObjectSubclass for Session {
-        const NAME: &'static str = "SlashSession";
+        const NAME: &'static str = "XorezSession";
         type Type = super::Session;
         type ParentType = gtk::Box;
     }

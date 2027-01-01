@@ -17,12 +17,12 @@ const FORCED_LOOK: [&str; 4] = [
     "ADW_DEBUG_ACCENT_COLOR",
     "ADW_DEBUG_HIGH_CONTRAST",
 ];
-const SAVED_ENV: &str = "SLASH_TERMINAL_SAVED_ENV";
+const SAVED_ENV: &str = "XOREZ_TERMINAL_SAVED_ENV";
 
 const SEPARATORS: [&str; 4] = ["--", "-e", "-x", "--execute"];
 /// GLib drops "--" unless something after it starts with a dash, which would
 /// turn "-- top" into an unknown option. This marker keeps it in place.
-pub const MARKER: &str = "-slash-command";
+pub const MARKER: &str = "-xorez-command";
 
 pub fn usage() -> String {
     format!(

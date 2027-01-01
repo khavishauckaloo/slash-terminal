@@ -1,6 +1,6 @@
 # Architecture
 
-Slash Terminal is one GTK application with a VTE widget for each terminal. VTE
+Xorez Terminal is one GTK application with a VTE widget for each terminal. VTE
 draws the text and speaks to the shell. Everything around it, such as tabs,
 panes, search and the palette, is Rust.
 
@@ -20,6 +20,7 @@ flowchart TD
 | File | Job |
 |---|---|
 | `src/main.rs` | Starts the app |
+| `src/migrate.rs` | Keeps settings and saved tabs from before the rename |
 | `src/app.rs`, `options.rs` | Command line, windows, saved tabs, password and update notices |
 | `src/window.rs`, `actions.rs` | A window and what its menus and keys do |
 | `src/tabs.rs`, `split.rs` | The tab bar, and the tree of panes in each tab |
@@ -56,7 +57,7 @@ sound.
 
 ## One process
 
-`app.rs` is a `gio::Application`. Running `slash-terminal --tab` a second time
+`app.rs` is a `gio::Application`. Running `xorez-terminal --tab` a second time
 passes its options, folder and environment to the process already running, then
 exits. That is how `--tab`, `--split` and `--toggle` reach the open window.
 

@@ -25,7 +25,7 @@ impl ShellFiles {
         let base = base
             .filter(|folder| folder.is_dir())
             .unwrap_or_else(std::env::temp_dir);
-        let folder = gtk::glib::mkdtemp(base.join("slash-terminal-XXXXXX"))
+        let folder = gtk::glib::mkdtemp(base.join("xorez-terminal-XXXXXX"))
             .ok_or_else(io::Error::last_os_error)?;
         let files = ShellFiles(folder);
         fs::create_dir(files.0.join("zsh"))?;
@@ -68,7 +68,7 @@ pub fn launch(shell: &Path, files: Option<&Path>, environment: &mut Environment)
         }
         Some("zsh") => {
             let own = environment.get(OsStr::new("ZDOTDIR")).cloned();
-            environment.insert("SLASH_ZDOTDIR".into(), own.unwrap_or_default());
+            environment.insert("XOREZ_ZDOTDIR".into(), own.unwrap_or_default());
             environment.insert("ZDOTDIR".into(), files.join("zsh").into());
         }
         _ => {}

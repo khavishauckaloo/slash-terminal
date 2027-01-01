@@ -3,9 +3,9 @@
 use std::path::Path;
 
 use gtk::prelude::*;
-use slash_terminal::process;
-use slash_terminal::store::Layout;
-use slash_terminal::terminal::Session;
+use xorez_terminal::process;
+use xorez_terminal::store::Layout;
+use xorez_terminal::terminal::Session;
 
 use crate::help::*;
 use crate::Stage;

@@ -19,10 +19,10 @@ use std::sync::atomic::{AtomicUsize, Ordering};
 use gtk::glib;
 use gtk::prelude::*;
 use help::*;
-use slash_terminal::app::Application;
-use slash_terminal::terminal::Session;
-use slash_terminal::window::Window;
-use slash_terminal::{dirs, identity, process, system};
+use xorez_terminal::app::Application;
+use xorez_terminal::terminal::Session;
+use xorez_terminal::window::Window;
+use xorez_terminal::{dirs, identity, process, system};
 
 static COMPLAINTS: AtomicUsize = AtomicUsize::new(0);
 

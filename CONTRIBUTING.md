@@ -1,4 +1,4 @@
-# Working on Slash Terminal
+# Working on Xorez Terminal
 
 [ARCHITECTURE.md](ARCHITECTURE.md) describes the code.
 
@@ -12,8 +12,8 @@ bash tools/test.sh
 ## Setting up
 
 ```bash
-git clone https://github.com/khavishauckaloo/slash-terminal.git
-cd slash-terminal
+git clone https://github.com/khavishauckaloo/xorez-terminal.git
+cd xorez-terminal
 sudo apt install cargo rustfmt rust-clippy build-essential libgtk-4-dev libadwaita-1-dev libvte-2.91-gtk4-dev glib-networking fonts-liberation
 bash scripts/dev.sh
 ```
@@ -58,7 +58,7 @@ Changes to documentation, CI or tests do not need a new version.
 3. Commit, then push a tag:
 
 ```bash
-git tag -a v1.0.1 -m "Slash Terminal 1.0.1"
+git tag -a v1.0.1 -m "Xorez Terminal 1.0.1"
 git push origin v1.0.1
 ```
 

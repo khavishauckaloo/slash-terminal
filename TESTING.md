@@ -1,4 +1,4 @@
-# How Slash Terminal is tested
+# How Xorez Terminal is tested
 
 - [Running the tests yourself](#running-the-tests-yourself)
 - [What is covered](#what-is-covered)
@@ -31,11 +31,11 @@ and fails if a shell covers less than 90% of the lines.
 | Area | What it covers | Checks |
 |---|---|---:|
 | **Options, menus and keys** | Command line options, the paste warning, and that no menu entry or shortcut exists twice | 20 |
-| **Files, saved data and system tools** | Paths, history, layouts, releases, containers, the default terminal, uninstalling | 39 |
+| **Files, saved data and system tools** | Paths, history, layouts, releases, containers, the default terminal, uninstalling | 40 |
 | **Documentation** | Links, pictures, the version, the shortcut list and this list | 7 |
 | **Starting it** | The real program, run the way other programs run it | 17 |
 | **The window** | Real windows with a real shell, once each in bash, fish and zsh | 294 |
-| | **Total** | **377** |
+| | **Total** | **378** |
 
 Some window checks run several times with different values, so a test run
 counts more than this list.
@@ -111,6 +111,7 @@ counts more than this list.
 - How removing the package can end
 - Shells are found once each
 - The chosen shell is remembered
+- What was kept under the old name is carried over
 
 #### Documentation
 

@@ -4,7 +4,7 @@ use std::time::Duration;
 
 use gtk::glib;
 use gtk::prelude::*;
-use slash_terminal::{app::Application, defaultterm, dirs, identity, options};
+use xorez_terminal::{app::Application, defaultterm, dirs, identity, options};
 
 fn main() -> ExitCode {
     let argv: Vec<OsString> = std::env::args_os().collect();
@@ -12,6 +12,7 @@ fn main() -> ExitCode {
         print!("{answer}");
         return ExitCode::SUCCESS;
     }
+    xorez_terminal::migrate::run(&dirs::config(), &dirs::state());
     // Used by scripts/default-terminal.sh.
     match argv.get(1).and_then(|word| word.to_str()) {
         Some("--set-default") => return set_default(),

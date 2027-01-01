@@ -6,9 +6,9 @@ use std::path::{Path, PathBuf};
 use std::rc::Rc;
 
 use adw::prelude::*;
-use slash_terminal::shell_dialog::ShellDialog;
-use slash_terminal::system::stand_in;
-use slash_terminal::{dirs, shells, userdata};
+use xorez_terminal::shell_dialog::ShellDialog;
+use xorez_terminal::system::stand_in;
+use xorez_terminal::{dirs, shells, userdata};
 
 use crate::help::*;
 use crate::Stage;

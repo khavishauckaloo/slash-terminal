@@ -1,9 +1,9 @@
 #!/usr/bin/env bash
 # Shared by the other scripts, which set src.
 # shellcheck disable=SC2034,SC2154
-name="Slash Terminal"
-slug="slash-terminal"
-app_id="io.github.khavishauckaloo.SlashTerminal"
+name="Xorez Terminal"
+slug="xorez-terminal"
+app_id="io.github.khavishauckaloo.XorezTerminal"
 version="$(sed -n 's/^version = "\(.*\)"$/\1/p' "$src/Cargo.toml" | head -n 1)"
 summary="$(sed -n 's/^description = "\(.*\)"$/\1/p' "$src/Cargo.toml" | head -n 1)"
 

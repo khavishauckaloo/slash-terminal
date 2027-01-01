@@ -12,7 +12,7 @@ use std::time::Duration;
 use crate::process;
 
 const GENERAL: &str = "xdg-terminals.list";
-pub const ENTRY: &str = "io.github.khavishauckaloo.SlashTerminal.desktop";
+pub const ENTRY: &str = "io.github.khavishauckaloo.XorezTerminal.desktop";
 
 /// The lists that must name this app: this desktop's, others that exist, and
 /// the general one.

@@ -797,16 +797,23 @@ impl Window {
         if self.has_dialog() {
             return;
         }
-        adw::AboutDialog::builder()
+        let about = adw::AboutDialog::builder()
             .application_name(identity::NAME)
             .application_icon(identity::APP_ID)
             .version(identity::VERSION)
-            .comments(identity::SUMMARY)
+            .comments(format!(
+                "{}\n\nPart of Xorez. Built by Khavish Auckaloo.",
+                identity::SUMMARY
+            ))
             .developer_name(identity::AUTHOR)
             .website(identity::WEBSITE)
             .license_type(gtk::License::Apache20)
-            .build()
-            .present(Some(self));
+            .build();
+        about.add_link(
+            "khavishauckaloo.github.io",
+            "https://khavishauckaloo.github.io",
+        );
+        about.present(Some(self));
     }
 
     fn make_default(&self) {
@@ -888,7 +895,7 @@ impl Window {
         const DAY: f64 = 24.0 * 60.0 * 60.0;
         let now = glib::real_time() as f64 / 1e6;
         let data = userdata::load();
-        let off = std::env::var_os("SLASH_TERMINAL_NO_UPDATE_CHECK").is_some();
+        let off = std::env::var_os("XOREZ_TERMINAL_NO_UPDATE_CHECK").is_some();
         // A clock that was wrong must not stop the checks for years.
         let recent = (0.0..DAY).contains(&(now - data.last_check));
         if off || !data.update_check || recent {

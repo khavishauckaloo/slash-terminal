@@ -2,10 +2,10 @@
 
 use std::path::Path;
 
-use slash_terminal::system::stand_in;
-use slash_terminal::terminal::is_full_screen;
-use slash_terminal::{dirs, process};
 use vte::prelude::*;
+use xorez_terminal::system::stand_in;
+use xorez_terminal::terminal::is_full_screen;
+use xorez_terminal::{dirs, process};
 
 use crate::help::*;
 use crate::Stage;

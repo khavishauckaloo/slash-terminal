@@ -2,9 +2,9 @@
 
 use gtk::gdk::Key;
 use gtk::prelude::*;
-use slash_terminal::palette::Run;
-use slash_terminal::userdata;
 use vte::prelude::*;
+use xorez_terminal::palette::Run;
+use xorez_terminal::userdata;
 
 use crate::help::*;
 use crate::Stage;
@@ -295,7 +295,7 @@ fn palette(stage: &Stage) {
         weak.strong_count(),
     );
 
-    let container = slash_terminal::containers::Container {
+    let container = xorez_terminal::containers::Container {
         name: "box".into(),
         kind: "Podman",
         command: ["sh", "-c", "echo in-the-box; sleep 9"]

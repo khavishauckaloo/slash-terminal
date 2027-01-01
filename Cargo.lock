@@ -596,27 +596,6 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "0c790de23124f9ab44544d7ac05d60440adc586479ce501c1d6d7da3cd8c9cf5"
 
 [[package]]
-name = "slash-terminal"
-version = "1.2.0"
-dependencies = [
- "gio",
- "glib-unix",
- "gtk4",
- "libadwaita",
- "libc",
- "serde_json",
- "vte4",
-]
-
-[[package]]
-name = "slash-terminal-files"
-version = "1.2.0"
-dependencies = [
- "gio",
- "glib",
-]
-
-[[package]]
 name = "smallvec"
 version = "1.16.7"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -784,6 +763,27 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "8c3b93199df0ab874cdf0c6a94f0a0dc3423fe41f1cafb62b8bd7b1deb277aef"
 dependencies = [
  "memchr",
+]
+
+[[package]]
+name = "xorez-terminal"
+version = "1.0.0"
+dependencies = [
+ "gio",
+ "glib-unix",
+ "gtk4",
+ "libadwaita",
+ "libc",
+ "serde_json",
+ "vte4",
+]
+
+[[package]]
+name = "xorez-terminal-files"
+version = "1.0.0"
+dependencies = [
+ "gio",
+ "glib",
 ]
 
 [[package]]

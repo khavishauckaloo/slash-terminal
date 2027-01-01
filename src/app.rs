@@ -48,7 +48,7 @@ mod imp {
 
     #[glib::object_subclass]
     impl ObjectSubclass for Application {
-        const NAME: &'static str = "SlashApplication";
+        const NAME: &'static str = "XorezApplication";
         type Type = super::Application;
         type ParentType = adw::Application;
     }
@@ -179,7 +179,7 @@ impl Application {
             self,
             move |_, number| {
                 if let Some(number) = number.and_then(|number| number.get::<u32>()) {
-                    app.slash_windows().iter().any(|w| w.show_session(number));
+                    app.xorez_windows().iter().any(|w| w.show_session(number));
                 }
             }
         ));
@@ -194,7 +194,7 @@ impl Application {
     fn stop(&self) {
         let imp = self.imp();
         imp.save_timer.cancel();
-        for window in self.slash_windows() {
+        for window in self.xorez_windows() {
             window.close_every_split();
         }
         imp.shell_files.take();
@@ -258,7 +258,7 @@ impl Application {
             window.open_tab(&environment, directory, command, &title);
             return window.present();
         }
-        if plain && self.slash_windows().is_empty() && self.restore(&environment) {
+        if plain && self.xorez_windows().is_empty() && self.restore(&environment) {
             return;
         }
         // Tabs opened for one task are not kept for the next time.
@@ -300,7 +300,7 @@ impl Application {
     }
 
     /// This app's windows, the last used first.
-    pub fn slash_windows(&self) -> Vec<Window> {
+    pub fn xorez_windows(&self) -> Vec<Window> {
         self.windows()
             .into_iter()
             .filter_map(|window| window.downcast().ok())
@@ -309,14 +309,14 @@ impl Application {
 
     /// This app's windows, the oldest first.
     pub fn windows_in_order(&self) -> Vec<Window> {
-        let mut windows = self.slash_windows();
+        let mut windows = self.xorez_windows();
         windows.sort_by_key(ApplicationWindowExt::id);
         windows
     }
 
     fn front_window(&self) -> Option<Window> {
         let active = self.active_window().and_downcast::<Window>();
-        active.or_else(|| self.slash_windows().into_iter().next())
+        active.or_else(|| self.xorez_windows().into_iter().next())
     }
 
     // Closed tabs and windows
@@ -345,7 +345,7 @@ impl Application {
 
     /// Tell once about each password prompt in a tab that is not in view.
     pub fn check_passwords(&self) {
-        for window in self.slash_windows() {
+        for window in self.xorez_windows() {
             let looking = system::is_looking_at(window.upcast_ref());
             for split in window.splits() {
                 let in_view = looking && window.current_split().as_ref() == Some(&split);
@@ -393,7 +393,7 @@ impl Application {
         if before == now && said.is_none() {
             return;
         }
-        for window in self.slash_windows() {
+        for window in self.xorez_windows() {
             if let Some(dialog) = window.shell_dialog() {
                 dialog.refresh();
             }
@@ -418,7 +418,7 @@ impl Application {
 
     pub fn set_updated(&self, updated: bool) {
         self.imp().updated.set(updated);
-        for window in self.slash_windows() {
+        for window in self.xorez_windows() {
             window.show_update_banner(updated);
         }
     }
@@ -527,7 +527,7 @@ impl Application {
             closed.drain(..extra);
         }
         let others = self
-            .slash_windows()
+            .xorez_windows()
             .iter()
             .any(|other| other != window && other.is_remembered() && !other.pages().is_empty());
         if window.is_remembered() && !others {
@@ -546,7 +546,7 @@ impl Application {
     // Leaving
 
     fn busy_count(&self) -> usize {
-        self.slash_windows().iter().map(Window::busy_count).sum()
+        self.xorez_windows().iter().map(Window::busy_count).sum()
     }
 
     pub fn request_quit(&self) {
@@ -575,7 +575,7 @@ impl Application {
     }
 
     pub(crate) fn leave(&self) {
-        for window in self.slash_windows() {
+        for window in self.xorez_windows() {
             window.destroy_now();
         }
         system::perform(Effect::Quit, None);

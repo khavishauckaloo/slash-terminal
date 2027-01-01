@@ -9,8 +9,8 @@ use std::fs;
 use std::path::{Path, PathBuf};
 
 use gtk::glib::{GString, Regex, RegexCompileFlags, RegexMatchFlags};
-use slash_terminal::commands::GROUPS;
-use slash_terminal::identity;
+use xorez_terminal::commands::GROUPS;
+use xorez_terminal::identity;
 
 const DOCS: [&str; 5] = [
     "README.md",

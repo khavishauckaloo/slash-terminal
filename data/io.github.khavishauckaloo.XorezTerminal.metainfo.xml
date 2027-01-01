@@ -1,23 +1,21 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <component type="desktop-application">
-  <id>io.github.khavishauckaloo.SlashTerminal</id>
-  <name>Slash Terminal</name>
+  <id>io.github.khavishauckaloo.XorezTerminal</id>
+  <name>Xorez Terminal</name>
   <summary>A native Linux terminal with one fixed, quiet look</summary>
   <metadata_license>CC0-1.0</metadata_license>
   <project_license>Apache-2.0</project_license>
   <developer id="io.github.khavishauckaloo"><name>Khavish Auckaloo</name></developer>
   <description>
-    <p>Slash Terminal runs the shell you already use, in one dark look with
+    <p>Xorez Terminal runs the shell you already use, in one dark look with
     nothing to set up. It has tabs, panes, search and a command palette, and you
     can pick another shell from the menu.</p>
   </description>
-  <url type="homepage">https://github.com/khavishauckaloo/slash-terminal</url>
-  <url type="bugtracker">https://github.com/khavishauckaloo/slash-terminal/issues</url>
+  <url type="homepage">https://github.com/khavishauckaloo/xorez-terminal</url>
+  <url type="bugtracker">https://github.com/khavishauckaloo/xorez-terminal/issues</url>
   <content_rating type="oars-1.1"/>
-  <launchable type="desktop-id">io.github.khavishauckaloo.SlashTerminal.desktop</launchable>
+  <launchable type="desktop-id">io.github.khavishauckaloo.XorezTerminal.desktop</launchable>
   <releases>
-    <release version="1.2.0" date="2026-12-31"/>
-    <release version="1.1.0" date="2026-12-31"/>
     <release version="1.0.0" date="2026-12-31"/>
   </releases>
 </component>

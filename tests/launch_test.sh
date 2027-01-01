@@ -4,7 +4,7 @@
 set -u
 app="${1:?the program to test}"
 work="$(mktemp -d)"
-export HOME="$work" XDG_RUNTIME_DIR="$work" SLASH_TERMINAL_NO_UPDATE_CHECK=1
+export HOME="$work" XDG_RUNTIME_DIR="$work" XOREZ_TERMINAL_NO_UPDATE_CHECK=1
 passed=0
 failed=0
 
@@ -65,10 +65,10 @@ kill "$keeper" 2>/dev/null
 wait "$keeper"
 result "leaves cleanly when the session ends" $?
 wait
-[ -z "$(find "$work" -maxdepth 1 -name 'slash-terminal-*')" ]
+[ -z "$(find "$work" -maxdepth 1 -name 'xorez-terminal-*')" ]
 result "leaves no temporary files" $?
 
-"$app" --version | grep -q "^Slash Terminal "
+"$app" --version | grep -q "^Xorez Terminal "
 result "says its version without a window" $?
 
 if grep -E "panicked|unknown option|CRITICAL" "$work/log"; then failed=$((failed + 1)); fi

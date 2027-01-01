@@ -8,20 +8,20 @@ use std::time::Duration;
 
 use gtk::glib;
 use serde_json::json;
-use slash_terminal::options::Environment;
-use slash_terminal::store::{self, Layout, SavedTab, SavedWindow};
-use slash_terminal::terminal::{count_matches, short_folder};
-use slash_terminal::uninstall::{self, Kind, Outcome};
-use slash_terminal::userdata::{self, UserData};
-use slash_terminal::{containers, defaultterm, dirs, identity, integration, paths, process};
-use slash_terminal::{releases, search, shells, update, window};
+use xorez_terminal::options::Environment;
+use xorez_terminal::store::{self, Layout, SavedTab, SavedWindow};
+use xorez_terminal::terminal::{count_matches, short_folder};
+use xorez_terminal::uninstall::{self, Kind, Outcome};
+use xorez_terminal::userdata::{self, UserData};
+use xorez_terminal::{containers, defaultterm, dirs, identity, integration, paths, process};
+use xorez_terminal::{releases, search, shells, update, window};
 
 /// A folder that is deleted at the end of the test.
 struct Folder(PathBuf);
 
 impl Folder {
     fn new() -> Self {
-        let name = std::env::temp_dir().join("slash-test-XXXXXX");
+        let name = std::env::temp_dir().join("xorez-test-XXXXXX");
         Folder(glib::mkdtemp(name).expect("a folder"))
     }
 
@@ -48,7 +48,7 @@ impl Drop for Folder {
 fn home() -> (MutexGuard<'static, ()>, Folder) {
     static ONE: Mutex<()> = Mutex::new(());
     let guard = ONE.lock().unwrap_or_else(|broken| broken.into_inner());
-    let name = format!("slash-home-{}", std::process::id());
+    let name = format!("xorez-home-{}", std::process::id());
     let folder = Folder(std::env::temp_dir().join(name));
     fs::create_dir_all(&folder.0).unwrap();
     std::env::set_var("HOME", &folder.0);
@@ -484,7 +484,7 @@ fn each_shell_gets_its_own_start() {
     assert!(none.is_empty());
     let mut mine: Environment = [("ZDOTDIR".into(), "/mine".into())].into();
     assert_eq!(launch("/bin/zsh", &mut mine), ["/bin/zsh"]);
-    assert_eq!(mine[std::ffi::OsStr::new("SLASH_ZDOTDIR")], "/mine");
+    assert_eq!(mine[std::ffi::OsStr::new("XOREZ_ZDOTDIR")], "/mine");
     let plain = integration::launch(Path::new("/bin/bash"), None, &mut none);
     assert_eq!(plain, ["/bin/bash"]);
 }
@@ -542,12 +542,12 @@ fn starting_again_waits_for_the_old_one() {
 #[test]
 fn how_it_was_installed() {
     let (_one, home) = home();
-    let package = Path::new("/usr/bin/slash-terminal");
+    let package = Path::new("/usr/bin/xorez-terminal");
     assert_eq!(uninstall::kind(package), Some(Kind::Package));
-    let own = home.write(".local/bin/slash-terminal", "");
+    let own = home.write(".local/bin/xorez-terminal", "");
     assert_eq!(uninstall::kind(&own), Some(Kind::User));
     assert_eq!(
-        uninstall::kind(Path::new("/src/target/slash-terminal")),
+        uninstall::kind(Path::new("/src/target/xorez-terminal")),
         None
     );
 }
@@ -576,7 +576,7 @@ fn outcome(kind: Kind, command: &[&str]) -> Outcome {
 fn a_user_install_is_removed() {
     let (_one, home) = home();
     let id = identity::APP_ID;
-    let app = home.write(".local/bin/slash-terminal", "");
+    let app = home.write(".local/bin/xorez-terminal", "");
     let entry = home.write(&format!(".local/share/applications/{id}.desktop"), "");
     let list = format!("{id}.desktop\nother.desktop\n");
     home.write(".config/xdg-terminals.list", list);
@@ -667,4 +667,23 @@ fn the_chosen_shell_is_remembered() {
     assert_eq!(shells::chosen(), None);
     shells::choose(None);
     assert_eq!(userdata::load().shell, None);
+}
+
+#[test]
+fn what_was_kept_under_the_old_name_is_carried_over() {
+    let home = std::env::temp_dir().join(format!("xorez-migrate-{}", std::process::id()));
+    let (config, state) = (home.join("config"), home.join("state"));
+    // Nothing of the old name: nothing happens.
+    xorez_terminal::migrate::run(&config, &state);
+    assert!(!config.exists());
+    fs::create_dir_all(state.join("slash-terminal")).unwrap();
+    fs::write(state.join("slash-terminal/session.json"), "{}").unwrap();
+    fs::create_dir_all(&config).unwrap();
+    let list = config.join("ubuntu-xdg-terminals.list");
+    fs::write(&list, "io.github.khavishauckaloo.SlashTerminal.desktop\n").unwrap();
+    xorez_terminal::migrate::run(&config, &state);
+    assert!(state.join("xorez-terminal/session.json").exists());
+    let list = fs::read_to_string(list).unwrap();
+    assert!(list.starts_with(xorez_terminal::identity::APP_ID));
+    fs::remove_dir_all(home).unwrap();
 }

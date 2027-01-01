@@ -11,19 +11,19 @@ use vte::prelude::*;
 const BG: &str = "#131313"; // window and header
 const CARD: &str = "#181818"; // terminal surface, menus, dialogs
 const FG: &str = "#eeeeee";
-const ACCENT: &str = "#7fb08f";
+const ACCENT: &str = "#c45cff";
 const ON_ACCENT: &str = "#111111";
-const SELECTION: &str = "#2f4236";
+const SELECTION: &str = "#3d2552";
 
 const COLORS: [(&str, &str); 9] = [
     ("bg", BG),
     ("card", CARD),
     ("fg", FG),
     ("muted", "#a0a0a0"),
-    ("line", "#2c2c2c"),
+    ("line", "#47285f"),
     ("accent", ACCENT),
-    ("accent_hover", "#97c4a5"),
-    ("accent_soft", "#242424"),
+    ("accent_hover", "#d385ff"),
+    ("accent_soft", "#2b1c3a"),
     ("on_accent", ON_ACCENT),
 ];
 
@@ -57,7 +57,7 @@ thread_local! {
             gdk::Texture::from_bytes(&glib::Bytes::from_static(bytes)).ok()
         };
         [
-            read(include_bytes!("../assets/icons/slash-terminal.png")),
+            read(include_bytes!("../assets/icons/xorez-terminal.png")),
             read(include_bytes!("../assets/icons/dot-ok.png")),
             read(include_bytes!("../assets/icons/dot-fail.png")),
             read(include_bytes!("../assets/icons/dot-pin.png")),
@@ -76,7 +76,7 @@ fn color(value: &str) -> gdk::RGBA {
 pub fn css() -> String {
     let mut css = String::new();
     for (name, value) in COLORS {
-        css += &format!("@define-color slash_{name} {value};\n");
+        css += &format!("@define-color xorez_{name} {value};\n");
     }
     // libadwaita reads these names. Set here, the desktop's accent is ignored.
     for (name, value) in [

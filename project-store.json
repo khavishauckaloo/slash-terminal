@@ -1,7 +1,7 @@
 {
-  "name": "Slash Terminal",
+  "name": "Xorez Terminal",
   "tagline": "One look. Your shell. Nothing to set up.",
-  "description": "A terminal should open, run your shell and stay out of the way.\n\nSlash Terminal does that, with one dark look and no settings to go through. It\nhas tabs, up to four panes, a command palette, and search across everything you\nhave open. When a command fails it shows the exit code and how long it took, and\nyour tabs come back the next time you open it.\n\nMade for Linux, and tested on Ubuntu. It uses your own shell, whether that is\nbash, fish or zsh, and you can pick another one from the menu.",
+  "description": "A terminal should open, run your shell and stay out of the way.\n\nXorez Terminal does that, with one dark look and no settings to go through. It\nhas tabs, up to four panes, a command palette, and search across everything you\nhave open. When a command fails it shows the exit code and how long it took, and\nyour tabs come back the next time you open it.\n\nMade for Linux, and tested on Ubuntu. It uses your own shell, whether that is\nbash, fish or zsh, and you can pick another one from the menu.\n\nPart of Xorez. Built by Khavish Auckaloo.",
   "tags": [
     "Rust",
     "GTK4",
@@ -11,16 +11,16 @@
   "category": "Apps",
   "type": "Productivity",
   "symbol": "terminal",
-  "install_notes": "Tested on Ubuntu 26.04. Install with: sudo apt install ./slash-terminal_amd64.deb (Intel and AMD) or ./slash-terminal_arm64.deb (ARM)",
+  "install_notes": "Tested on Ubuntu 26.04. Install with: sudo apt install ./xorez-terminal_amd64.deb (Intel and AMD) or ./xorez-terminal_arm64.deb (ARM)",
   "downloads": [
     {
       "platform": "Linux",
-      "url": "https://github.com/khavishauckaloo/slash-terminal/releases/latest/download/slash-terminal_amd64.deb",
+      "url": "https://github.com/khavishauckaloo/xorez-terminal/releases/latest/download/xorez-terminal_amd64.deb",
       "keep_updated": false
     },
     {
       "platform": "Linux",
-      "url": "https://github.com/khavishauckaloo/slash-terminal/releases/latest/download/slash-terminal_arm64.deb",
+      "url": "https://github.com/khavishauckaloo/xorez-terminal/releases/latest/download/xorez-terminal_arm64.deb",
       "keep_updated": false
     }
   ],

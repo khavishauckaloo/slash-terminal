@@ -1,4 +1,4 @@
-//! Adds "Open in Slash Terminal" to the right-click menu in Files.
+//! Adds "Open in Xorez Terminal" to the right-click menu in Files.
 //!
 //! Files loads this library by itself. The few functions used from it are
 //! declared here, because it has no Rust bindings.
@@ -14,7 +14,7 @@ use glib::ffi::{gpointer, GList, GType};
 use glib::gobject_ffi::{self, GObject, GObjectClass, GTypeInterface, GTypeModule};
 use glib::translate::from_glib_full;
 
-const PROGRAM: &str = "slash-terminal";
+const PROGRAM: &str = "xorez-terminal";
 
 /// `NautilusMenuProviderInterface`
 #[repr(C)]
@@ -65,8 +65,8 @@ unsafe fn entry_for(folder: *mut GObject) -> *mut GList {
         return ptr::null_mut();
     };
     let item = nautilus_menu_item_new(
-        c"SlashTerminal::open".as_ptr(),
-        c"Open in Slash Terminal".as_ptr(),
+        c"XorezTerminal::open".as_ptr(),
+        c"Open in Xorez Terminal".as_ptr(),
         c"".as_ptr(),
         ptr::null(),
     );
@@ -123,7 +123,7 @@ pub unsafe extern "C" fn nautilus_module_initialize(module: *mut GTypeModule) {
         instance_init: None,
         value_table: ptr::null(),
     };
-    let name: &CStr = c"SlashTerminalMenu";
+    let name: &CStr = c"XorezTerminalMenu";
     let kind = gobject_ffi::g_type_module_register_type(
         module,
         gobject_ffi::G_TYPE_OBJECT,

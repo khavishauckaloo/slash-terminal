@@ -8,8 +8,8 @@ use gtk::gio::prelude::*;
 use crate::identity;
 
 const HOST: &str = "api.github.com";
-const LATEST: &str = "/repos/khavishauckaloo/slash-terminal/releases/latest";
-pub const PAGE: &str = "https://github.com/khavishauckaloo/slash-terminal/releases/latest";
+const LATEST: &str = "/repos/khavishauckaloo/xorez-terminal/releases/latest";
+pub const PAGE: &str = "https://github.com/khavishauckaloo/xorez-terminal/releases/latest";
 
 fn version(text: &str) -> Option<Vec<u32>> {
     let text = text.trim().trim_start_matches(['v', 'V']);

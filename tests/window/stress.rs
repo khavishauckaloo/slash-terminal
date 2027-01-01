@@ -1,10 +1,10 @@
 //! Actions in any order, and at awkward moments. A mistake in how the parts of
 //! the app call each other would end the test here.
 
-use slash_terminal::app::Application;
-use slash_terminal::commands::GROUPS;
-use slash_terminal::system::{stand_in, Effect};
-use slash_terminal::window::Window;
+use xorez_terminal::app::Application;
+use xorez_terminal::commands::GROUPS;
+use xorez_terminal::system::{stand_in, Effect};
+use xorez_terminal::window::Window;
 
 use crate::help::*;
 use crate::Stage;

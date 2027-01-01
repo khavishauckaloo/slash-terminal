@@ -1,4 +1,4 @@
-//! Slash Terminal: a native Linux terminal with one fixed look.
+//! Xorez Terminal: a native Linux terminal with one fixed look.
 
 pub mod actions;
 pub mod app;
@@ -9,6 +9,7 @@ pub mod dirs;
 pub mod identity;
 pub mod integration;
 pub mod menu;
+pub mod migrate;
 pub mod notice;
 pub mod options;
 pub mod overview;

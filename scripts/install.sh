@@ -107,3 +107,9 @@ case ":$PATH:" in
     *":$bin:"*) ;;
     *) echo "Note: $bin is not in your PATH yet. Log out and in again." ;;
 esac
+
+# Remove what an install under the old name left here.
+old="io.github.khavishauckaloo.SlashTerminal"
+rm -f "$bin/slash-terminal" "$data/applications/$old.desktop" "$data/metainfo/$old.metainfo.xml" \
+      "$data/icons/hicolor/scalable/apps/$old.svg" "$data/icons/hicolor/256x256/apps/$old.png" \
+      "$data/nautilus/scripts/Open in Slash Terminal"

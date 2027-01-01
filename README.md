@@ -1,15 +1,15 @@
 <p align="center">
-  <img src=".github/icon.png" width="128" alt="Slash Terminal icon">
+  <img src=".github/icon.png" width="128" alt="Xorez Terminal icon">
 </p>
 
-<h1 align="center">Slash Terminal</h1>
+<h1 align="center">Xorez Terminal</h1>
 
 <p align="center"><i>One look. Your shell. Nothing to set up.</i></p>
 
 <p align="center">
-  <a href="https://github.com/khavishauckaloo/slash-terminal/actions/workflows/tests.yml"><img src="https://github.com/khavishauckaloo/slash-terminal/actions/workflows/tests.yml/badge.svg" alt="Tests"></a>
-  <a href="https://github.com/khavishauckaloo/slash-terminal/releases/latest"><img src="https://img.shields.io/github/v/release/khavishauckaloo/slash-terminal?color=4682b4" alt="Latest release"></a>
-  <a href="https://github.com/khavishauckaloo/slash-terminal/blob/main/LICENSE"><img src="https://img.shields.io/badge/license-Apache%202.0-blue" alt="Apache License 2.0"></a>
+  <a href="https://github.com/khavishauckaloo/xorez-terminal/actions/workflows/tests.yml"><img src="https://github.com/khavishauckaloo/xorez-terminal/actions/workflows/tests.yml/badge.svg" alt="Tests"></a>
+  <a href="https://github.com/khavishauckaloo/xorez-terminal/releases/latest"><img src="https://img.shields.io/github/v/release/khavishauckaloo/xorez-terminal?color=4682b4" alt="Latest release"></a>
+  <a href="https://github.com/khavishauckaloo/xorez-terminal/blob/main/LICENSE"><img src="https://img.shields.io/badge/license-Apache%202.0-blue" alt="Apache License 2.0"></a>
   <img src="https://img.shields.io/badge/platform-Linux-lightgrey" alt="Linux">
 </p>
 
@@ -20,7 +20,7 @@
   &nbsp;&middot;&nbsp;
   <a href="#features"><b>Features</b></a>
   &nbsp;&middot;&nbsp;
-  <a href="https://github.com/khavishauckaloo/slash-terminal/releases"><b>Releases</b></a>
+  <a href="https://github.com/khavishauckaloo/xorez-terminal/releases"><b>Releases</b></a>
   &nbsp;&middot;&nbsp;
   <a href="TESTING.md"><b>Testing</b></a>
   &nbsp;&middot;&nbsp;
@@ -49,7 +49,7 @@
 
 ## What it does
 
-Slash Terminal is a terminal for the Linux desktop. It runs the shell you
+Xorez Terminal is a terminal for the Linux desktop. It runs the shell you
 already use, with your own prompt, aliases and settings, and adds tabs, panes,
 search and a command palette around it. To use a different shell, choose it under
 [**Shell**](#shell) in the menu.
@@ -76,22 +76,22 @@ Download the package for your computer:
 
 | Computer | Package |
 |---|---|
-| 64-bit Intel or AMD | [slash-terminal_amd64.deb](https://github.com/khavishauckaloo/slash-terminal/releases/latest/download/slash-terminal_amd64.deb) |
-| 64-bit ARM | [slash-terminal_arm64.deb](https://github.com/khavishauckaloo/slash-terminal/releases/latest/download/slash-terminal_arm64.deb) |
+| 64-bit Intel or AMD | [xorez-terminal_amd64.deb](https://github.com/khavishauckaloo/xorez-terminal/releases/latest/download/xorez-terminal_amd64.deb) |
+| 64-bit ARM | [xorez-terminal_arm64.deb](https://github.com/khavishauckaloo/xorez-terminal/releases/latest/download/xorez-terminal_arm64.deb) |
 
 Then, in the folder it is in:
 
 ```bash
-sudo apt install ./slash-terminal_$(dpkg --print-architecture).deb
+sudo apt install ./xorez-terminal_$(dpkg --print-architecture).deb
 ```
 
-Open **Slash Terminal** from the app grid, or run `slash-terminal`.
+Open **Xorez Terminal** from the app grid, or run `xorez-terminal`.
 
 ### From source
 
 ```bash
-git clone https://github.com/khavishauckaloo/slash-terminal.git
-cd slash-terminal
+git clone https://github.com/khavishauckaloo/xorez-terminal.git
+cd xorez-terminal
 bash scripts/install.sh
 ```
 
@@ -194,7 +194,7 @@ never edited.
 ### Right-click
 
 The terminal, each tab and folders in Files have their own menu. The one in
-Files is **Open in Slash Terminal**. Run `nautilus -q` once after installing to
+Files is **Open in Xorez Terminal**. Run `nautilus -q` once after installing to
 see it. If you installed from source, it is under **Scripts** in the same menu.
 
 <p align="center">
@@ -227,7 +227,7 @@ saved, you are told what happens next:
 | ![Confirming a shell for new tabs](docs/screenshots/shell-save.png) | ![Steps for changing the login shell](docs/screenshots/shell-login.png) |
 
 For a login shell, a tab opens and asks for your password. It is typed straight
-into `chsh`, the system's own tool, and the app never sees or keeps it. Slash
+into `chsh`, the system's own tool, and the app never sees or keeps it. Xorez
 Terminal uses the new shell at once. Other terminals use it after you log out
 and back in. Only shells listed in `/etc/shells` can be a login shell.
 
@@ -348,7 +348,7 @@ is in the palette.
 ## Command line
 
 ```
-slash-terminal [options] [-- command [args...]]
+xorez-terminal [options] [-- command [args...]]
 ```
 
 | Option | What it does |
@@ -363,7 +363,7 @@ slash-terminal [options] [-- command [args...]]
 
 **One key to show and hide it.** Wayland does not let an app claim a key for
 itself. In GNOME Settings, open **Keyboard**, then **Custom Shortcuts**, and
-add the command `slash-terminal --toggle` on a key you like.
+add the command `xorez-terminal --toggle` on a key you like.
 
 ## Default terminal
 
@@ -372,16 +372,19 @@ palette. It asks first, then checks that your desktop really picks it.
 
 It adds one line to `xdg-terminals.list` and to your desktop's own list, such
 as `ubuntu-xdg-terminals.list`, both in `~/.config`. Your other terminals stay
-installed. To undo it, delete the `SlashTerminal` line from those files.
+installed. To undo it, delete the `XorezTerminal` line from those files.
 
 ## Updating
+
+**Coming from Slash Terminal?** Install the Xorez Terminal package. It removes the old one and
+keeps your settings, saved tabs and saved commands.
 
 Once a day the app asks GitHub whether there is a newer release and tells you
 if there is. It sends nothing about you and installs nothing. Turn it off with
 **Daily Update Check On or Off** in the palette.
 
 To update, install the newer `.deb` the same way. You can do it from inside
-Slash Terminal, then press **Restart** on the bar that appears. Your tabs come
+Xorez Terminal, then press **Restart** on the bar that appears. Your tabs come
 back.
 
 ## Troubleshooting
@@ -389,7 +392,7 @@ back.
 | Problem | Fix |
 |---|---|
 | `Ctrl+Alt+T` opens another terminal | Run `xdg-terminal-exec --print-id` to see which one is chosen, then use **Set as Default Terminal** |
-| **Open in Slash Terminal** is missing in Files | Run `nautilus -q`, then open Files again. From source, look under **Scripts** |
+| **Open in Xorez Terminal** is missing in Files | Run `nautilus -q`, then open Files again. From source, look under **Scripts** |
 | No exit codes, history jumps or tab dots | They need bash, fish or zsh. Check which shell is in use under **Shell** in the menu |
 | Typing does nothing | Read-only may be on: `Ctrl+Shift+L` |
 | The screen shows garbled characters | **Reset**: `Ctrl+Shift+S` |
@@ -398,19 +401,19 @@ back.
 
 | What | Where |
 |---|---|
-| Open tabs, folders, titles and window sizes | `~/.local/state/slash-terminal/session.json` |
-| Saved commands, tab groups, chosen shell, update setting | `~/.config/slash-terminal/saved.json` |
+| Open tabs, folders, titles and window sizes | `~/.local/state/xorez-terminal/session.json` |
+| Saved commands, tab groups, chosen shell, update setting | `~/.config/xorez-terminal/saved.json` |
 
 Both can only be read by you. What you type and what programs print are never
 saved, except when you save a command or export the output yourself.
 
 ## Uninstalling
 
-Choose **Uninstall Slash Terminal** in the app menu, which also removes the
+Choose **Uninstall Xorez Terminal** in the app menu, which also removes the
 files above, or run:
 
 ```bash
-sudo apt remove slash-terminal      # keeps your saved tabs and commands
+sudo apt remove xorez-terminal      # keeps your saved tabs and commands
 bash scripts/uninstall.sh           # if you installed from source
 ```
 
@@ -428,6 +431,8 @@ bash scripts/dev.sh              # build and run without installing
 bash tools/test.sh bash          # run the tests away from your desktop
 bash scripts/build-deb.sh        # build dist/*.deb
 ```
+
+Part of Xorez. Built by [Khavish Auckaloo](https://khavishauckaloo.github.io).
 
 ## License
 

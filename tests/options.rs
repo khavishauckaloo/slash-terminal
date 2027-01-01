@@ -5,10 +5,10 @@ use std::ffi::OsString;
 
 use gtk::gio;
 use gtk::gio::prelude::*;
-use slash_terminal::commands::GROUPS;
-use slash_terminal::options::{self, Environment, Options, MARKER};
-use slash_terminal::shortcuts::ACCELS;
-use slash_terminal::{identity, menu, paste};
+use xorez_terminal::commands::GROUPS;
+use xorez_terminal::options::{self, Environment, Options, MARKER};
+use xorez_terminal::shortcuts::ACCELS;
+use xorez_terminal::{identity, menu, paste};
 
 fn words(words: &[&str]) -> Vec<OsString> {
     words.iter().map(OsString::from).collect()
@@ -107,7 +107,7 @@ fn help_and_version() {
     let answer = |args: &[&str]| options::answer(&words(args));
     assert!(answer(&["x", "--help"])
         .unwrap()
-        .starts_with("Usage: slash-terminal"));
+        .starts_with("Usage: xorez-terminal"));
     assert!(answer(&["x", "--version"])
         .unwrap()
         .contains(identity::VERSION));
@@ -122,7 +122,7 @@ fn a_forced_theme_reaches_the_shell_but_not_the_app() {
     assert_eq!(std::env::var_os("GTK_THEME"), None);
     let shell: Environment = options::restore_theme(std::env::vars_os().collect());
     assert_eq!(shell.get(&OsString::from("GTK_THEME")), Some(&"x".into()));
-    let saved = shell.keys().any(|name| name == "SLASH_TERMINAL_SAVED_ENV");
+    let saved = shell.keys().any(|name| name == "XOREZ_TERMINAL_SAVED_ENV");
     assert!(!saved);
 }
 

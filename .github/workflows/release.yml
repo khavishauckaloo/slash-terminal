@@ -34,9 +34,9 @@ jobs:
         run: |
           cd dist
           for arch in amd64 arm64; do
-            mv slash-terminal_*_"$arch".deb "slash-terminal_$arch.deb"
+            mv xorez-terminal_*_"$arch".deb "xorez-terminal_$arch.deb"
           done
-          sha256sum slash-terminal_amd64.deb slash-terminal_arm64.deb > SHA256SUMS
+          sha256sum xorez-terminal_amd64.deb xorez-terminal_arm64.deb > SHA256SUMS
       - name: Publish
         env:
           GH_TOKEN: ${{ github.token }}
@@ -45,6 +45,6 @@ jobs:
             $1 == "##" && $2 == v {on=1; next}
             on && /^## / {exit}
             on' CHANGELOG.md > notes.md
-          gh release create "$GITHUB_REF_NAME" dist/slash-terminal_amd64.deb \
-            dist/slash-terminal_arm64.deb dist/SHA256SUMS \
-            --title "Slash Terminal ${GITHUB_REF_NAME#v}" --notes-file notes.md
+          gh release create "$GITHUB_REF_NAME" dist/xorez-terminal_amd64.deb \
+            dist/xorez-terminal_arm64.deb dist/SHA256SUMS \
+            --title "Xorez Terminal ${GITHUB_REF_NAME#v}" --notes-file notes.md

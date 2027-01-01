@@ -4,10 +4,10 @@ use std::ffi::OsString;
 use std::path::Path;
 
 use adw::prelude::*;
-use slash_terminal::store::Layout;
-use slash_terminal::system::{stand_in, Effect};
-use slash_terminal::uninstall::{Kind, Outcome};
-use slash_terminal::{defaultterm, dirs, identity, userdata};
+use xorez_terminal::store::Layout;
+use xorez_terminal::system::{stand_in, Effect};
+use xorez_terminal::uninstall::{Kind, Outcome};
+use xorez_terminal::{defaultterm, dirs, identity, userdata};
 
 use crate::help::*;
 use crate::Stage;
@@ -110,7 +110,7 @@ fn releases(stage: &Stage) {
         check(&name, stage.said() == said, stage.said());
     }
 
-    std::env::remove_var("SLASH_TERMINAL_NO_UPDATE_CHECK");
+    std::env::remove_var("XOREZ_TERMINAL_NO_UPDATE_CHECK");
     let long_ago = || userdata::update(|data| data.last_check = 0.0);
     long_ago();
     let once = window.check_releases_daily() && !window.check_releases_daily();
@@ -123,13 +123,13 @@ fn releases(stage: &Stage) {
         (),
     );
     stage.act("auto-update-check", 0.3);
-    std::env::set_var("SLASH_TERMINAL_NO_UPDATE_CHECK", "1");
+    std::env::set_var("XOREZ_TERMINAL_NO_UPDATE_CHECK", "1");
 }
 
 fn command_line(stage: &Stage) {
     let (app, window) = (&stage.app, &stage.window);
     let start = |words: &[&str], caller: &str| {
-        let words = ["slash-terminal"].iter().chain(words);
+        let words = ["xorez-terminal"].iter().chain(words);
         let words: Vec<OsString> = words.map(OsString::from).collect();
         let environment = std::env::vars_os().collect();
         app.launch(&words, Some(caller.into()), environment)

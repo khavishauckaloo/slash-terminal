@@ -30,7 +30,7 @@ mod imp {
 
     #[glib::object_subclass]
     impl ObjectSubclass for Split {
-        const NAME: &'static str = "SlashSplit";
+        const NAME: &'static str = "XorezSplit";
         type Type = super::Split;
         type ParentType = gtk::Box;
     }

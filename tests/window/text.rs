@@ -1,9 +1,9 @@
 //! Finding, copying, pasting, links, zoom and the messages about them.
 
 use adw::prelude::*;
-use slash_terminal::pickers::FindAll;
-use slash_terminal::split::Split;
 use vte::prelude::*;
+use xorez_terminal::pickers::FindAll;
+use xorez_terminal::split::Split;
 
 use crate::help::*;
 use crate::Stage;
@@ -412,8 +412,8 @@ fn spot<T>(width: i32, find: impl Fn(f64, f64) -> Option<T>) -> Option<(f64, f64
 }
 
 fn links(stage: &Stage) {
-    use slash_terminal::system::{stand_in, Effect};
     use std::path::Path;
+    use xorez_terminal::system::{stand_in, Effect};
     let (window, tab) = (&stage.window, stage.tab());
     let page = "https://example.com/page";
     send(&tab, "clear; echo https://example.com/page.\n", 1.0);
@@ -477,10 +477,10 @@ fn links(stage: &Stage) {
         &opened,
     );
     let parent = window.upcast_ref::<gtk::Window>();
-    slash_terminal::system::open_path(Path::new("/etc"), None, Some(parent));
-    slash_terminal::system::open_path(Path::new("/usr/bin/env"), None, Some(parent));
+    xorez_terminal::system::open_path(Path::new("/etc"), None, Some(parent));
+    xorez_terminal::system::open_path(Path::new("/usr/bin/env"), None, Some(parent));
     stand_in(|s| s.editors = Some(Vec::new()));
-    slash_terminal::system::open_path(&file, None, Some(parent));
+    xorez_terminal::system::open_path(&file, None, Some(parent));
     stage.act("open-folder", 0.3);
     let opened = effects();
     let wanted = [

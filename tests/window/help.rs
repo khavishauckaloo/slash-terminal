@@ -9,12 +9,12 @@ use std::time::Duration;
 
 use adw::prelude::*;
 use gtk::glib;
-use slash_terminal::app::Application;
-use slash_terminal::options::Environment;
-use slash_terminal::system::{self, Effect};
-use slash_terminal::terminal::Session;
-use slash_terminal::window::Window;
 use vte::prelude::*;
+use xorez_terminal::app::Application;
+use xorez_terminal::options::Environment;
+use xorez_terminal::system::{self, Effect};
+use xorez_terminal::terminal::Session;
+use xorez_terminal::window::Window;
 
 thread_local! {
     static RESULTS: RefCell<Vec<bool>> = const { RefCell::new(Vec::new()) };
@@ -144,7 +144,7 @@ pub fn environment() -> Rc<Environment> {
 
 /// The other windows in view.
 pub fn others(app: &Application, window: &Window) -> Vec<Window> {
-    let windows = app.slash_windows().into_iter();
+    let windows = app.xorez_windows().into_iter();
     windows
         .filter(|other| other != window && other.is_mapped())
         .collect()
@@ -152,7 +152,7 @@ pub fn others(app: &Application, window: &Window) -> Vec<Window> {
 
 /// A new empty folder.
 pub fn new_folder() -> PathBuf {
-    glib::mkdtemp(std::env::temp_dir().join("slash-test-XXXXXX")).expect("a folder")
+    glib::mkdtemp(std::env::temp_dir().join("xorez-test-XXXXXX")).expect("a folder")
 }
 
 pub fn read(path: &Path) -> String {

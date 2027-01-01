@@ -3,11 +3,11 @@
 use std::path::Path;
 
 use adw::prelude::*;
-use slash_terminal::split::Split;
-use slash_terminal::store::Layout;
-use slash_terminal::system;
-use slash_terminal::tabs::split_of;
-use slash_terminal::userdata;
+use xorez_terminal::split::Split;
+use xorez_terminal::store::Layout;
+use xorez_terminal::system;
+use xorez_terminal::tabs::split_of;
+use xorez_terminal::userdata;
 
 use crate::help::*;
 use crate::Stage;

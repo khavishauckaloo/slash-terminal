@@ -45,7 +45,7 @@ fn remove_user_files() -> io::Result<()> {
         data.join(format!("applications/{id}.desktop")),
         data.join(format!("metainfo/{id}.metainfo.xml")),
         data.join(format!("icons/hicolor/scalable/apps/{id}.svg")),
-        data.join("nautilus/scripts/Open in Slash Terminal"),
+        data.join("nautilus/scripts/Open in Xorez Terminal"),
     ] {
         match fs::remove_file(path) {
             Err(error) if error.kind() != io::ErrorKind::NotFound => return Err(error),

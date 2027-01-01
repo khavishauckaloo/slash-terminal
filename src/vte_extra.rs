@@ -13,12 +13,12 @@ use vte::prelude::*;
 use crate::options::Environment;
 
 // Sent by the files in shell/ so the app knows when commands start and end.
-pub const RUN: &str = "vte.ext.slash.run";
-pub const OK: &str = "vte.ext.slash.ok";
-pub const FAIL: &str = "vte.ext.slash.fail";
-pub const PROMPT: &str = "vte.ext.slash.prompt";
-pub const STATUS: &str = "vte.ext.slash.status";
-pub const COMMAND: &str = "vte.ext.slash.command";
+pub const RUN: &str = "vte.ext.xorez.run";
+pub const OK: &str = "vte.ext.xorez.ok";
+pub const FAIL: &str = "vte.ext.xorez.fail";
+pub const PROMPT: &str = "vte.ext.xorez.prompt";
+pub const STATUS: &str = "vte.ext.xorez.status";
+pub const COMMAND: &str = "vte.ext.xorez.command";
 /// VTE's own names for the shell's folder and the title a program sets.
 pub const FOLDER: &str = "vte.cwd";
 pub const TITLE: &str = "xterm.title";

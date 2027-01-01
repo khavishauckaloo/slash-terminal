@@ -3,12 +3,12 @@
 use std::path::{Path, PathBuf};
 
 use gtk::prelude::*;
-use slash_terminal::process;
-use slash_terminal::split::Split;
-use slash_terminal::store;
-use slash_terminal::system::{stand_in, Effect};
-use slash_terminal::uninstall::{Kind, Outcome};
-use slash_terminal::window::Window;
+use xorez_terminal::process;
+use xorez_terminal::split::Split;
+use xorez_terminal::store;
+use xorez_terminal::system::{stand_in, Effect};
+use xorez_terminal::uninstall::{Kind, Outcome};
+use xorez_terminal::window::Window;
 
 use crate::help::*;
 use crate::Stage;
@@ -145,7 +145,7 @@ fn several(stage: &Stage) {
         pump(0.1);
     }
     let said = app
-        .slash_windows()
+        .xorez_windows()
         .iter()
         .any(|w| w.last_notice() == "No closed window to reopen");
     check("says when no window was closed", said, stage.said());
